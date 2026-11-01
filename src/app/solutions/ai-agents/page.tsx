@@ -14,14 +14,14 @@ import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
 import { AutomationPreview } from "@/components/product-visuals";
 
 export const metadata: Metadata = {
-  title: "AI Agents & Automation — Custom solutions",
+  title: "AI Agents & Automation  Custom solutions",
   description:
     "Explore custom conversational agents, calling workflows, and business automation with Persevere Precision. Start with a practical workflow and a clear human handoff.",
   alternates: {
     canonical: "https://persevereprecision.com/solutions/ai-agents",
   },
   openGraph: {
-    title: "AI Agents & Automation — Custom solutions | Persevere Precision",
+    title: "AI Agents & Automation  Custom solutions | Persevere Precision",
     description:
       "Explore custom conversational agents, calling workflows, and business automation with Persevere Precision. Start with a practical workflow and a clear human handoff.",
     url: "https://persevereprecision.com/solutions/ai-agents",

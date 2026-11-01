@@ -313,7 +313,7 @@ export function ProductDemo() {
         <div className="demo-sidebar">
           <span className="preview-chip">
             <i />
-            Interactive preview — sample data
+            Interactive preview  sample data
           </span>
           <h3>{demo.desc}</h3>
           <p>Try the steps yourself, or play a short guided tour.</p>

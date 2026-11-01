@@ -4,11 +4,11 @@ Target: a Hostinger KVM VPS (Debian 13) that **already runs another
 product** (HRMS: `hrms_edge`, `hrms_backend`, `hrms_postgres`, etc., 7+ days
 uptime). `hrms_edge` is a Caddy container that already owns host ports
 80/443. This app does **not** run its own reverse proxy and does **not**
-publish any host port — it joins the existing `hrms_hrms_public` Docker
+publish any host port  it joins the existing `hrms_hrms_public` Docker
 network as a plain internal service, and `hrms_edge` gets one additional
 site block added to front it. This is the standard "one edge, many
 backends" pattern and requires no changes to the other product beyond that
-one added block — nothing there is restarted or taken down.
+one added block  nothing there is restarted or taken down.
 
 Deploys run only from `.github/workflows/deploy.yml`, which only triggers
 on a push to `main`.
@@ -29,7 +29,7 @@ ssh root@<VPS_IP>
 apt update && apt upgrade -y
 apt install -y ufw fail2ban unattended-upgrades
 
-# Deploy user — nothing deploys as root from here on
+# Deploy user  nothing deploys as root from here on
 adduser deploy
 usermod -aG sudo deploy
 
@@ -66,7 +66,7 @@ PasswordAuthentication no
 ```
 
 `systemctl restart sshd`. From this point `root@` login over SSH no longer
-works at all — only `deploy@` with the key.
+works at all  only `deploy@` with the key.
 
 ## 2. Make the GHCR image pullable
 
@@ -94,7 +94,7 @@ cd /opt/persevereprecision
 ```
 
 Copy only `docker-compose.yml` from this repo onto the server at that path
-(scp, or paste it — it doesn't need the rest of the source tree; the app
+(scp, or paste it  it doesn't need the rest of the source tree; the app
 itself comes from the prebuilt image). Edit it and replace
 `ghcr.io/OWNER/REPO:latest` with your real `ghcr.io/<owner>/<repo>:latest`.
 
@@ -118,7 +118,7 @@ Bring it up:
 docker compose up -d
 ```
 
-This container publishes nothing to the host — it only joins the existing
+This container publishes nothing to the host  it only joins the existing
 `hrms_hrms_public` Docker network under the name `persevere_app`, listening
 on its container port `3000`. It is unreachable from the internet until the
 edge proxy routes to it (next step).
@@ -128,7 +128,7 @@ edge proxy routes to it (next step).
 `hrms_edge`'s Caddyfile is baked into its own image
 (`ghcr.io/usman1999-abbasi/hrms-edge`), not a file mounted from this VPS, so
 it has to be changed in whatever repo builds that image and redeployed
-through its own pipeline — not from here. Add this site block to that
+through its own pipeline  not from here. Add this site block to that
 Caddyfile, matching the existing `www.{$SITE_DOMAIN}` pattern already in
 there for the other product:
 
@@ -152,10 +152,10 @@ www.persevereprecision.com {
 ```
 
 `persevere_app` resolves because both containers sit on `hrms_hrms_public`
-— Docker's embedded DNS handles it, no IP addresses needed. Once that
+ Docker's embedded DNS handles it, no IP addresses needed. Once that
 image rebuilds and redeploys, Caddy requests and renews a Let's Encrypt
 certificate for `persevereprecision.com` automatically, the same way it
-already does for the other domain — no restart of the existing site's
+already does for the other domain  no restart of the existing site's
 routes, no downtime for the other product.
 
 ## 5. GitHub repository secrets
@@ -169,7 +169,7 @@ Settings → Secrets and variables → Actions:
 | `VPS_SSH_KEY` | the **private** half of the deploy keypair from step 1 |
 | `VPS_PORT` | `22` (or your custom SSH port, if changed) |
 
-`GITHUB_TOKEN` is automatic — no secret needed for the GHCR push itself.
+`GITHUB_TOKEN` is automatic  no secret needed for the GHCR push itself.
 
 Optionally, turn `production` into a protected GitHub Environment
 (Settings → Environments) if you want a manual "approve" click before

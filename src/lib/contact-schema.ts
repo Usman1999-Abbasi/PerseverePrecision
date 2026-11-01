@@ -22,7 +22,7 @@ export const contactSchema = z
     message: z
       .string()
       .trim()
-      .min(12, "Tell us a little more — at least 12 characters.")
+      .min(12, "Tell us a little more  at least 12 characters.")
       .max(5000, "Use 5,000 characters or fewer."),
   })
   .superRefine((data, context) => {
