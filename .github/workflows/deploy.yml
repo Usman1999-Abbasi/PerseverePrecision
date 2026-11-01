@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     # Configure this as a protected GitHub Environment (Settings > Environments)
     # to require manual approval before every production deploy, if wanted.
-    environment: production
+    environment: Production
     steps:
       - name: Pull and restart the production stack
         uses: appleboy/ssh-action@v1
