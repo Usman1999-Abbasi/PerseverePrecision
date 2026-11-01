@@ -8,7 +8,7 @@ npm run build
 npm run test:e2e
 ```
 
-Playwright starts `next start` at `http://127.0.0.1:3000`. To test a running server, set `PLAYWRIGHT_BASE_URL` to its origin. The suite uses the installed Google Chrome browser at desktop and mobile sizes. A separate server at port 3001 exposes the configured form state to browser tests. Its webhook points to an unused local port and the browser intercepts submissions, so these tests do not send an inquiry. The HTML report is written to `playwright-report/`; failure screenshots and traces are written to `test-results/`.
+  `next start` at `http://127.0.0.1:3000`. To test a running server, set `PLAYWRIGHT_BASE_URL` to its origin. The suite uses the installed Google Chrome browser at desktop and mobile sizes. A separate server at port 3001 exposes the configured form state to browser tests. Its webhook points to an unused local port and the browser intercepts submissions, so these tests do not send an inquiry. The HTML report is written to `playwright-report/`; failure screenshots and traces are written to `test-results/`.
 
 For an environment without Google Chrome, run `npx playwright install chromium`, then `PLAYWRIGHT_BROWSER_CHANNEL=chromium npm run test:e2e`.
 
