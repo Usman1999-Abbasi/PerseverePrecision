@@ -5,7 +5,7 @@
 # host port itself, so there is nothing here that can collide with it.
 services:
   app:
-    image: ghcr.io/OWNER/REPO:latest
+    image: ghcr.io/usman1999-abbasi/persevereprecision:latest
     container_name: persevere_app
     restart: unless-stopped
     env_file: .env
