@@ -1,22 +1,26 @@
 # Production deployment
 
-Target: a single Hostinger KVM VPS (Debian 13), fronted by Caddy for
-automatic HTTPS, running the Next.js app as a Docker container pulled from
-GitHub Container Registry (GHCR). Deploys run only from
-`.github/workflows/deploy.yml`, which only triggers on a push to `main`.
+Target: a Hostinger KVM VPS (Debian 13) that **already runs another
+product** (HRMS: `hrms_edge`, `hrms_backend`, `hrms_postgres`, etc., 7+ days
+uptime). `hrms_edge` is a Caddy container that already owns host ports
+80/443. This app does **not** run its own reverse proxy and does **not**
+publish any host port — it joins the existing `hrms_hrms_public` Docker
+network as a plain internal service, and `hrms_edge` gets one additional
+site block added to front it. This is the standard "one edge, many
+backends" pattern and requires no changes to the other product beyond that
+one added block — nothing there is restarted or taken down.
+
+Deploys run only from `.github/workflows/deploy.yml`, which only triggers
+on a push to `main`.
 
 Nothing here has been run against the live server. These are the one-time
 steps to do yourself before the first deploy; after that, every push to
 `main` deploys automatically.
 
-## 0. Fix the DNS mismatch first
+## 0. DNS
 
-The domain's A record currently points to `2.57.91.91`. The VPS control
-panel reports its own address as `2.25.107.233`. Confirm the VPS's real
-public IP (`curl -4 ifconfig.me` from an SSH session on the box) and point
-both the `@` A record and the `www` CNAME target at that address. Caddy
-cannot obtain a certificate, and nothing will be reachable at the domain,
-until this resolves and propagates.
+Already fixed and confirmed live: `@` A record → `2.25.107.233`, `www`
+CNAME → the apex. Nothing further to do here.
 
 ## 1. Harden the VPS (one time, as root)
 
@@ -89,11 +93,10 @@ sudo chown deploy:deploy /opt/persevereprecision
 cd /opt/persevereprecision
 ```
 
-Copy `docker-compose.yml` and `Caddyfile` from this repo onto the server at
-that path (scp, or paste them — they don't need the rest of the source
-tree; the app itself comes from the prebuilt image). Edit
-`docker-compose.yml` and replace `ghcr.io/OWNER/REPO:latest` with your real
-`ghcr.io/<owner>/<repo>:latest`.
+Copy only `docker-compose.yml` from this repo onto the server at that path
+(scp, or paste it — it doesn't need the rest of the source tree; the app
+itself comes from the prebuilt image). Edit it and replace
+`ghcr.io/OWNER/REPO:latest` with your real `ghcr.io/<owner>/<repo>:latest`.
 
 Create `/opt/persevereprecision/.env` (never committed, mode 600):
 
@@ -115,11 +118,47 @@ Bring it up:
 docker compose up -d
 ```
 
-Caddy requests and renews its own certificate automatically the first time
-it sees traffic on ports 80/443 for the domain in the `Caddyfile`, as long
-as DNS is already pointing at this server (step 0).
+This container publishes nothing to the host — it only joins the existing
+`hrms_hrms_public` Docker network under the name `persevere_app`, listening
+on its container port `3000`. It is unreachable from the internet until the
+edge proxy routes to it (next step).
 
-## 4. GitHub repository secrets
+## 4. Wire up the shared edge (`hrms_edge`)
+
+`hrms_edge`'s Caddyfile is baked into its own image
+(`ghcr.io/usman1999-abbasi/hrms-edge`), not a file mounted from this VPS, so
+it has to be changed in whatever repo builds that image and redeployed
+through its own pipeline — not from here. Add this site block to that
+Caddyfile, matching the existing `www.{$SITE_DOMAIN}` pattern already in
+there for the other product:
+
+```caddyfile
+persevereprecision.com {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options    "nosniff"
+		Referrer-Policy           "strict-origin-when-cross-origin"
+		X-Frame-Options           "DENY"
+		Permissions-Policy        "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	encode zstd gzip
+	reverse_proxy persevere_app:3000
+}
+
+www.persevereprecision.com {
+	redir https://persevereprecision.com{uri} permanent
+}
+```
+
+`persevere_app` resolves because both containers sit on `hrms_hrms_public`
+— Docker's embedded DNS handles it, no IP addresses needed. Once that
+image rebuilds and redeploys, Caddy requests and renews a Let's Encrypt
+certificate for `persevereprecision.com` automatically, the same way it
+already does for the other domain — no restart of the existing site's
+routes, no downtime for the other product.
+
+## 5. GitHub repository secrets
 
 Settings → Secrets and variables → Actions:
 
@@ -136,7 +175,7 @@ Optionally, turn `production` into a protected GitHub Environment
 (Settings → Environments) if you want a manual "approve" click before
 every live deploy, on top of the `main`-only trigger.
 
-## 5. Recommended, outside this repo
+## 6. Recommended, outside this repo
 
 - Put the domain behind Cloudflare (free plan) with the proxy (orange
   cloud) on. This hides the origin IP, adds a WAF and DDoS protection in
