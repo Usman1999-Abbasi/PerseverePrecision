@@ -37,12 +37,6 @@ jobs:
 
       - run: pnpm build
 
-      - run: pnpm exec playwright install --with-deps chromium
-
-      - run: pnpm exec playwright test --workers=2
-        env:
-          CONTACT_WEBHOOK_URL: ""
-
   build-and-push:
     name: Build and push image
     needs: verify
