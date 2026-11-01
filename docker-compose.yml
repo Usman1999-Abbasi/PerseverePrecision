@@ -1,12 +1,15 @@
+# No ports are published to the host. This VPS already runs a shared edge
+# proxy (the hrms_edge Caddy container, on hrms_hrms_public) that owns host
+# 80/443 for another product. This app joins that same network so the
+# existing edge can reverse_proxy to it by container name; it never binds a
+# host port itself, so there is nothing here that can collide with it.
 services:
   app:
     image: ghcr.io/OWNER/REPO:latest
-    container_name: persevere-app
+    container_name: persevere_app
     restart: unless-stopped
     env_file: .env
-    expose:
-      - "3000"
-    networks: [web]
+    networks: [hrms_hrms_public]
     read_only: true
     tmpfs:
       - /tmp
@@ -25,25 +28,6 @@ services:
       retries: 3
       start_period: 10s
 
-  caddy:
-    image: caddy:2-alpine
-    container_name: persevere-caddy
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    networks: [web]
-    depends_on:
-      app:
-        condition: service_healthy
-
 networks:
-  web:
-
-volumes:
-  caddy_data:
-  caddy_config:
+  hrms_hrms_public:
+    external: true
