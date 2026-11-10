@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="container-shell">
         <div className="grid gap-12 pb-14 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <Wordmark />
+            <Wordmark light />
             <p className="mt-6 max-w-xs text-sm leading-7 text-muted">
               Purposeful software for people,
               <br />
