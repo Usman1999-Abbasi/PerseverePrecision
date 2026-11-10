@@ -85,13 +85,13 @@ export default function HrmsPage() {
               Meet your workforce platform <ArrowDown size={15} />
             </a>
           </div>
-          <div className="rounded-[28px] border border-[#dce4ed] bg-[#edf3fa] p-5 sm:p-8 lg:-mr-4">
-            <div className="mb-6 flex items-center justify-between text-xs font-medium text-[#426388]">
+          <div className="rounded-[28px] border border-line bg-blue-soft p-5 sm:p-8 lg:-mr-4">
+            <div className="mb-6 flex items-center justify-between text-xs font-medium text-body">
               <span>PEOPLE. OPERATIONS. PERFORMANCE.</span>
               <span className="h-2 w-2 rounded-full bg-brand" />
             </div>
             <WorkforcePreview />
-            <p className="mt-5 text-center text-[13px] text-muted">
+            <p className="mt-5 text-center text-[13px] text-body">
               Illustrative product view · sample data
             </p>
           </div>
@@ -118,7 +118,7 @@ export default function HrmsPage() {
               >
                 <div className="mb-10 flex items-center justify-between">
                   <Icon className="text-brand" size={26} strokeWidth={1.5} />
-                  <span className="font-mono text-xs text-[#62705b]">
+                  <span className="font-mono text-xs text-muted">
                     {number}
                   </span>
                 </div>
@@ -176,7 +176,7 @@ export default function HrmsPage() {
               },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex gap-5 py-8">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#edf3fa] text-brand">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-brand">
                   <Icon size={21} strokeWidth={1.6} />
                 </div>
                 <div>
@@ -190,13 +190,13 @@ export default function HrmsPage() {
       </section>
 
       <section className="container-shell pb-20 md:pb-28">
-        <div className="grid gap-8 rounded-2xl border border-line bg-[#f0f3ee] p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
+        <div className="grid gap-8 rounded-2xl border border-line bg-object p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
           <div>
             <Eyebrow>Part of a wider product portfolio</Eyebrow>
             <h2 className="mt-4 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
               Managing a practice, too?
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
+            <p className="mt-3 max-w-xl text-sm leading-7 text-body">
               Meet CPMS, our practice management platform in private preview.
               Follow the work from referral and intake to billing and payroll.
             </p>

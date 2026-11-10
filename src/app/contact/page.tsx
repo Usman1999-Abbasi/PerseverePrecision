@@ -36,21 +36,21 @@ const conversations = [
     title: "Workforce operations",
     detail: "Explore Enterprise HRMS for your organization.",
     href: "/products/hrms",
-    color: "text-[#2458d3] bg-[#edf2ff]",
+    color: "text-brand bg-blue-soft",
   },
   {
     icon: HeartPulse,
     title: "Practice management",
     detail: "Request a guided look at CPMS in private preview.",
     href: "/products/cpms",
-    color: "text-[#43704d] bg-[#edf4eb]",
+    color: "text-green bg-green-soft",
   },
   {
     icon: Blocks,
     title: "A workflow worth automating",
     detail: "Talk through an AI agent or automation use case.",
     href: "/solutions/ai-agents",
-    color: "text-[#a6593b] bg-[#fff0e8]",
+    color: "text-coral bg-coral-soft",
   },
 ];
 
@@ -65,17 +65,17 @@ export default async function ContactPage({
     : "general";
 
   return (
-    <div className="bg-[#fafbf7]">
+    <div className="bg-paper">
       <section className="container-shell pb-20 pt-14 sm:pb-28 sm:pt-20 lg:pt-24">
         <div className="grid gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-20 lg:gap-y-0">
           <div className="lg:col-start-1 lg:row-start-1">
-            <p className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#2458d3]">
-              <span className="size-1.5 rounded-full bg-[#2458d3]" /> Let’s talk
+            <p className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+              <span className="size-1.5 rounded-full bg-brand" /> Let’s talk
             </p>
-            <h1 className="max-w-lg text-[clamp(2.75rem,5.3vw,4.4rem)] font-medium leading-[1.07] tracking-[-0.055em] text-[#202521]">
+            <h1 className="max-w-lg text-[clamp(2.75rem,5.3vw,4.4rem)] font-medium leading-[1.07] tracking-[-0.055em] text-ink">
               Good software starts with understanding the work.
             </h1>
-            <p className="mt-7 max-w-md text-lg leading-8 text-[#647064]">
+            <p className="mt-7 max-w-md text-lg leading-8 text-muted">
               Tell us what your team needs to coordinate, simplify, or connect.
               We’ll start with the workflow.
             </p>
@@ -88,12 +88,12 @@ export default async function ContactPage({
             />
           </div>
 
-          <div className="space-y-7 border-t border-[#dfe2dc] pt-8 lg:col-start-1 lg:row-start-2 lg:mt-12">
+          <div className="space-y-7 border-t border-line pt-8 lg:col-start-1 lg:row-start-2 lg:mt-12">
             {conversations.map(({ icon: Icon, title, detail, href, color }) => (
               <Link
                 key={href}
                 href={href}
-                className="group flex max-w-md items-start gap-4 rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#2458d3]"
+                className="group flex max-w-md items-start gap-4 rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand"
               >
                 <span
                   className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${color}`}
@@ -101,15 +101,15 @@ export default async function ContactPage({
                   <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <span className="pt-0.5">
-                  <span className="flex items-center gap-2 text-[16px] font-semibold text-[#303a30]">
+                  <span className="flex items-center gap-2 text-[16px] font-semibold text-ink">
                     {title}
                     <ArrowUpRight
                       size={15}
-                      className="text-[#7e887d] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
+                      className="text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="mt-1.5 block text-sm leading-6 text-[#6c766b]">
+                  <span className="mt-1.5 block text-sm leading-6 text-muted">
                     {detail}
                   </span>
                 </span>
@@ -117,11 +117,11 @@ export default async function ContactPage({
             ))}
           </div>
 
-          <div className="max-w-md self-start rounded-2xl border border-[#dfe2dc] p-6 lg:col-start-1 lg:row-start-3 lg:mt-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#626d61]">
+          <div className="max-w-md self-start rounded-2xl border border-line p-6 lg:col-start-1 lg:row-start-3 lg:mt-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-body">
               A useful first conversation
             </p>
-            <p className="mt-3 text-sm leading-7 text-[#5b6659]">
+            <p className="mt-3 text-sm leading-7 text-muted">
               A little context goes a long way: your current process, the people
               involved, and where the handoffs get difficult. No polished brief
               needed.

@@ -188,8 +188,8 @@ export default function CpmsPage() {
             </span>{" "}
             Practice management
           </Eyebrow>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#ccdcca] bg-[#eef4ec] px-3 py-1 text-[11px] font-medium text-[#3d6246]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#54805c]" /> Private
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-green-soft px-3 py-1 text-[11px] font-medium text-green">
+            <span className="h-1.5 w-1.5 rounded-full bg-green" /> Private
             preview
           </span>
         </div>
@@ -199,7 +199,7 @@ export default function CpmsPage() {
             <br />
             to reimbursement.
             <br />
-            <span className="text-[#50715a]">In one platform.</span>
+            <span className="text-green">In one platform.</span>
           </h1>
           <div className="pb-2">
             <p className="lead">
@@ -218,8 +218,8 @@ export default function CpmsPage() {
             </p>
           </div>
         </div>
-        <div className="mt-12 rounded-[24px] border border-[#dbe3d6] bg-[#edf2e9] p-3 sm:p-6 md:mt-16 md:p-9">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 px-2 text-[11px] font-medium text-[#52634c]">
+        <div className="mt-12 rounded-[24px] border border-line bg-green-soft p-3 sm:p-6 md:mt-16 md:p-9">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 px-2 text-[11px] font-medium text-body">
             <span>A CLEARER PICTURE OF YOUR PRACTICE</span>
             <span>Illustrative dashboard · sample data</span>
           </div>
@@ -293,7 +293,7 @@ export default function CpmsPage() {
               key={step}
               className="flex min-h-28 items-center gap-4 bg-white px-6 py-6 md:min-h-32 md:px-8"
             >
-              <span className="font-mono text-xs text-[#62705b]">
+              <span className="font-mono text-xs text-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="flex-1 text-sm font-semibold text-ink">
@@ -301,37 +301,37 @@ export default function CpmsPage() {
               </span>
               {index < 8 ? (
                 <ArrowRight
-                  className="shrink-0 text-[#62705b]"
+                  className="shrink-0 text-muted"
                   size={17}
                   aria-hidden
                 />
               ) : (
-                <Check size={19} className="text-[#50715a]" aria-hidden />
+                <Check size={19} className="text-green" aria-hidden />
               )}
             </li>
           ))}
         </ol>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <div className="rounded-xl border border-[#d9e2d5] bg-[#f0f4ec] p-6">
-            <div className="mb-4 flex items-center gap-3 text-[#46654b]">
+          <div className="rounded-xl border border-line bg-green-soft p-6">
+            <div className="mb-4 flex items-center gap-3 text-green">
               <Clock3 size={19} />
               <h3 className="text-sm font-semibold">
                 Care records also support payroll
               </h3>
             </div>
-            <p className="text-sm leading-7 text-muted">
+            <p className="text-sm leading-7 text-body">
               Session records <span aria-hidden>→</span> supervisor approvals{" "}
               <span aria-hidden>→</span> payroll workflows.
             </p>
           </div>
-          <div className="rounded-xl border border-[#dce4ed] bg-[#edf3fa] p-6">
-            <div className="mb-4 flex items-center gap-3 text-brand">
-              <FileCheck2 size={19} />
+          <div className="rounded-xl border border-line bg-blue-soft p-6">
+            <div className="mb-4 flex items-center gap-3 text-body">
+              <FileCheck2 size={19} className="text-brand" />
               <h3 className="text-sm font-semibold">
                 Credentials support billing readiness
               </h3>
             </div>
-            <p className="text-sm leading-7 text-muted">
+            <p className="text-sm leading-7 text-body">
               Provider credentials <span aria-hidden>→</span> license and payer
               enrollment tracking <span aria-hidden>→</span> billing readiness.
             </p>
@@ -365,11 +365,11 @@ export default function CpmsPage() {
                 className="group border-t border-line last:border-b md:[&:nth-last-child(2)]:border-b"
               >
                 <summary className="flex cursor-pointer list-none items-start gap-4 py-7 [&::-webkit-details-marker]:hidden">
-                  <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#f0f4ed] text-[#50715a]">
+                  <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-soft text-green">
                     <Icon size={20} strokeWidth={1.6} />
                   </span>
                   <span className="flex-1">
-                    <span className="mb-1 block font-mono text-[10px] text-[#62705b]">
+                    <span className="mb-1 block font-mono text-[10px] text-muted">
                       MODULE {number}
                     </span>
                     <span className="block text-lg font-semibold tracking-tight text-ink">
@@ -393,7 +393,7 @@ export default function CpmsPage() {
                     >
                       <Check
                         size={15}
-                        className="mt-1.5 shrink-0 text-[#50715a]"
+                        className="mt-1.5 shrink-0 text-green"
                         aria-hidden
                       />
                       <span>{feature}</span>
@@ -403,7 +403,7 @@ export default function CpmsPage() {
               </details>
             ))}
           </div>
-          <p className="mt-8 max-w-3xl rounded-xl border border-[#e7ded0] bg-[#faf6ef] px-5 py-4 text-xs leading-6 text-[#72604b]">
+          <p className="mt-8 max-w-3xl rounded-xl border border-line bg-amber-soft px-5 py-4 text-xs leading-6 text-body">
             Electronic claims, eligibility checks, SMS reminders, telehealth,
             and AI functions depend on partner services being enabled for each
             practice. Availability depends on that practice’s configuration.
@@ -465,7 +465,7 @@ export default function CpmsPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-[#f0f3ee] py-16 md:py-20">
+      <section className="border-y border-line bg-object py-16 md:py-20">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <Eyebrow>Beyond the modules</Eyebrow>
@@ -474,7 +474,7 @@ export default function CpmsPage() {
               <br />
               the work between.
             </h2>
-            <p className="mt-5 max-w-md text-sm leading-7 text-muted">
+            <p className="mt-5 max-w-md text-sm leading-7 text-body">
               The platform also supports the communication, reporting, and data
               movement that connect everyday practice operations.
             </p>
@@ -506,10 +506,10 @@ export default function CpmsPage() {
                 <Icon
                   size={21}
                   strokeWidth={1.6}
-                  className="mb-4 text-[#50715a]"
+                  className="mb-4 text-green"
                 />
                 <h3 className="text-sm font-semibold text-ink">{title}</h3>
-                <p className="mt-2 text-sm leading-7 text-muted">{text}</p>
+                <p className="mt-2 text-sm leading-7 text-body">{text}</p>
               </div>
             ))}
           </div>
@@ -525,14 +525,14 @@ export default function CpmsPage() {
           and billers review generated drafts and suggested corrections.
         </SectionHeading>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-[#d8e2d4] bg-[#f0f4ed] p-7 md:p-9">
-            <span className="inline-flex rounded-full border border-[#cad9c4] bg-white px-3 py-1 text-[11px] font-semibold text-[#46654b]">
+          <div className="rounded-2xl border border-line bg-green-soft p-7 md:p-9">
+            <span className="inline-flex rounded-full border border-line bg-white px-3 py-1 text-[11px] font-semibold text-green">
               Implemented
             </span>
             <h3 className="mt-6 text-2xl font-semibold tracking-tight text-ink">
               Help with the work in front of you.
             </h3>
-            <ul className="mt-6 divide-y divide-[#d8e2d4]">
+            <ul className="mt-6 divide-y divide-line">
               {[
                 [
                   "Typed-text SOAP drafting",
@@ -549,11 +549,11 @@ export default function CpmsPage() {
               ].map(([title, text]) => (
                 <li key={title} className="py-5 first:pt-0">
                   <h4 className="text-sm font-semibold text-ink">{title}</h4>
-                  <p className="mt-2 text-sm leading-7 text-muted">{text}</p>
+                  <p className="mt-2 text-sm leading-7 text-body">{text}</p>
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs leading-6 text-muted">
+            <p className="mt-3 text-xs leading-6 text-body">
               AI functions require partner services to be enabled for the
               practice. Outputs support professional review.
             </p>
@@ -582,7 +582,7 @@ export default function CpmsPage() {
                   className="flex gap-3 text-sm leading-7 text-ink"
                 >
                   <span
-                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a7b0a2]"
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted"
                     aria-hidden
                   />
                   {item}
@@ -595,12 +595,12 @@ export default function CpmsPage() {
 
       <section
         id="safeguards"
-        className="bg-[#222d27] py-20 text-white md:py-24"
+        className="bg-[#0F141A] py-20 text-white md:py-24"
       >
         <div className="container-shell">
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end lg:gap-20">
             <div>
-              <Eyebrow className="text-[#b4c7b8]">
+              <Eyebrow className="text-[#A4A4AD]">
                 <ShieldCheck size={16} /> CPMS safeguards
               </Eyebrow>
               <h2 className="section-title mt-5 text-white">
@@ -609,7 +609,7 @@ export default function CpmsPage() {
                 safeguards in mind.
               </h2>
             </div>
-            <p className="text-sm leading-7 text-[#c3cfc5]">
+            <p className="text-sm leading-7 text-[#F9F9FB]">
               CPMS includes the safeguards below to support responsible handling
               of practice information. This describes the platform’s safeguards;
               it is not a claim of HIPAA certification or independently verified
@@ -624,19 +624,19 @@ export default function CpmsPage() {
               >
                 <LockKeyhole
                   size={17}
-                  className="mt-1 shrink-0 text-[#9bb4a0]"
+                  className="mt-1 shrink-0 text-[#A4A4AD]"
                   strokeWidth={1.6}
                 />
                 <div>
                   <h3 className="text-sm font-medium text-white">{title}</h3>
-                  <p className="mt-2 text-xs leading-6 text-[#bac8be]">
+                  <p className="mt-2 text-xs leading-6 text-[#F9F9FB]">
                     {detail}
                   </p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-8 flex items-start gap-3 text-xs leading-6 text-[#bac8be]">
+          <div className="mt-8 flex items-start gap-3 text-xs leading-6 text-[#F9F9FB]">
             <Stethoscope className="mt-0.5 shrink-0" size={16} />
             <p>
               Clinical and billing judgment remains with the people responsible

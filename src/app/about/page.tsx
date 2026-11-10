@@ -22,7 +22,7 @@ const areas = [
     name: "Enterprise HRMS",
     text: "A full-stack workforce platform focused on workplace operations, employee lifecycles, and performance.",
     href: "/products/hrms",
-    color: "bg-[#edf3fa]",
+    color: "bg-blue-soft",
     label: "Workforce management",
   },
   {
@@ -31,7 +31,7 @@ const areas = [
     name: "CPMS",
     text: "A practice management platform connecting the path from referral to reimbursement, with staff and payroll workflows alongside it.",
     href: "/products/cpms",
-    color: "bg-[#edf3ec]",
+    color: "bg-green-soft",
     label: "Practice management · Private preview",
   },
   {
@@ -40,7 +40,7 @@ const areas = [
     name: "AI agents & automation",
     text: "Custom solutions that explore conversational agents, calling workflows, and opportunities to connect repetitive business tasks.",
     href: "/solutions/ai-agents",
-    color: "bg-[#f8f1e7]",
+    color: "bg-coral-soft",
     label: "Custom solutions",
   },
 ];
@@ -74,19 +74,19 @@ export default function AboutPage() {
               icon: Layers3,
               name: "People",
               text: "Workforce management",
-              color: "bg-[#edf3fa] text-brand",
+              color: "bg-blue-soft text-body",
             },
             {
               icon: Crosshair,
               name: "Practices",
               text: "Healthcare operations",
-              color: "bg-[#edf3ec] text-[#46654b]",
+              color: "bg-green-soft text-body",
             },
             {
               icon: Workflow,
               name: "Automation",
               text: "AI & business workflows",
-              color: "bg-[#f8f1e7] text-[#926128]",
+              color: "bg-coral-soft text-body",
             },
           ].map(({ icon: Icon, name, text, color }) => (
             <div
@@ -166,15 +166,15 @@ export default function AboutPage() {
               key={number}
               className={`grid gap-6 rounded-2xl border border-line p-7 md:grid-cols-[0.15fr_0.85fr_1fr] md:gap-10 md:p-10 ${color}`}
             >
-              <span className="font-mono text-xs text-[#62705b]">{number}</span>
+              <span className="font-mono text-xs text-body">{number}</span>
               <div>
-                <p className="text-xs font-medium text-muted">{label}</p>
+                <p className="text-xs font-medium text-body">{label}</p>
                 <h3 className="mt-4 max-w-sm text-2xl font-medium leading-snug tracking-tight text-ink">
                   {title}
                 </h3>
               </div>
               <div>
-                <p className="text-sm leading-7 text-muted">{text}</p>
+                <p className="text-sm leading-7 text-body">{text}</p>
                 <a
                   href={href}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand"
