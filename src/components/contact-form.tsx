@@ -91,7 +91,7 @@ export function ContactForm({
       requestAnimationFrame(() => successRef.current?.focus());
     } catch {
       setSubmitError(
-        "We couldn’t connect. Your details are still here — check your connection and try again.",
+        "We couldn’t connect. Your details are still here  check your connection and try again.",
       );
     }
   }
@@ -238,7 +238,7 @@ export function ContactForm({
           >
             <option value="general">A conversation with your team</option>
             <option value="hrms">Enterprise HRMS</option>
-            <option value="cpms">CPMS — request a demo</option>
+            <option value="cpms">CPMS  request a demo</option>
             <option value="ai">AI agents & automation</option>
           </select>
           <FieldError id="interest-error" message={errors.interest?.message} />

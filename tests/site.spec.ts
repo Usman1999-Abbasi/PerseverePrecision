@@ -158,7 +158,7 @@ test("sample product preview supports keyboard tabs, tour controls, and the comp
   await cpms.click();
   const panel = page.getByRole("tabpanel");
   await expect(
-    panel.getByText("Interactive preview — sample data", { exact: true }),
+    panel.getByText("Interactive preview  sample data", { exact: true }),
   ).toBeVisible();
   await panel.getByRole("button", { name: "Play tour", exact: true }).click();
   await expect(panel.getByRole("button", { name: "Pause tour" })).toBeVisible();

@@ -106,7 +106,7 @@ export default function Home() {
               </h3>
               <p>
                 Bring workplace operations, employee lifecycles, and performance
-                into a full-stack HR management platform — across web, API, and
+                into a full-stack HR management platform  across web, API, and
                 mobile.
               </p>
               <Link href="/products/hrms" className="text-action">

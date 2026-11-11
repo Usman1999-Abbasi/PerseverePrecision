@@ -3,12 +3,12 @@ import { Crosshair, Layers3, MoveUpRight, Workflow } from "lucide-react";
 import { ButtonLink, Eyebrow, FinalCTA } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "About — Our focus and approach",
+  title: "About  Our focus and approach",
   description:
     "Persevere Precision builds practical software for complex operational work, with a focus on workforce management, practice operations, and AI automation.",
   alternates: { canonical: "https://persevereprecision.com/about" },
   openGraph: {
-    title: "About — Our focus and approach | Persevere Precision",
+    title: "About  Our focus and approach | Persevere Precision",
     description:
       "Persevere Precision builds practical software for complex operational work, with a focus on workforce management, practice operations, and AI automation.",
     url: "https://persevereprecision.com/about",

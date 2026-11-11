@@ -12,7 +12,7 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://persevereprecision.com"),
   title: {
-    default: "Persevere Precision — Software for the work that matters",
+    default: "Persevere Precision  Software for the work that matters",
     template: "%s | Persevere Precision",
   },
   description:

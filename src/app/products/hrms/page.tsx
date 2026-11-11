@@ -12,12 +12,12 @@ import { ButtonLink, Eyebrow, FinalCTA, SectionHeading } from "@/components/ui";
 import { WorkforcePreview } from "@/components/product-visuals";
 
 export const metadata: Metadata = {
-  title: "Enterprise HRMS — Workforce management",
+  title: "Enterprise HRMS  Workforce management",
   description:
     "Explore Persevere Precision’s Enterprise HRMS: a web application, backend API, and mobile application for workplace operations, employee lifecycles, and performance.",
   alternates: { canonical: "https://persevereprecision.com/products/hrms" },
   openGraph: {
-    title: "Enterprise HRMS — Workforce management | Persevere Precision",
+    title: "Enterprise HRMS  Workforce management | Persevere Precision",
     description:
       "Explore Persevere Precision’s Enterprise HRMS: a web application, backend API, and mobile application for workplace operations, employee lifecycles, and performance.",
     url: "https://persevereprecision.com/products/hrms",

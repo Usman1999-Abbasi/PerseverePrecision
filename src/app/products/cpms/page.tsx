@@ -23,13 +23,13 @@ import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
 import { CpmsDashboard } from "@/components/product-visuals";
 
 export const metadata: Metadata = {
-  title: "CPMS — Comprehensive Practice Management System",
+  title: "CPMS  Comprehensive Practice Management System",
   description:
     "From referral to reimbursement, in one platform. Explore CPMS, Persevere Precision’s practice management system in private preview, with eight implemented modules.",
   alternates: { canonical: "https://persevereprecision.com/products/cpms" },
   openGraph: {
     title:
-      "CPMS — Comprehensive Practice Management System | Persevere Precision",
+      "CPMS  Comprehensive Practice Management System | Persevere Precision",
     description:
       "From referral to reimbursement, in one platform. Explore CPMS, Persevere Precision’s practice management system in private preview, with eight implemented modules.",
     url: "https://persevereprecision.com/products/cpms",
