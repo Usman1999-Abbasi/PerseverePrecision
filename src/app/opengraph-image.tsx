@@ -13,9 +13,9 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "64px 78px",
-        background: "#fafaf7",
+        background: "#ffffff",
         fontFamily: "sans-serif",
-        color: "#202724",
+        color: "#161d26",
       }}
     >
       <div
@@ -25,7 +25,7 @@ export default function Image() {
           style={{
             width: 40,
             height: 46,
-            background: "#2458e8",
+            background: "#006ce0",
             color: "white",
             display: "flex",
             alignItems: "center",
@@ -49,16 +49,16 @@ export default function Image() {
       >
         <span>Precision software.</span>
         <span>
-          For the work <span style={{ color: "#2458e8" }}>that matters.</span>
+          For the work <span style={{ color: "#006ce0" }}>that matters.</span>
         </span>
       </div>
       <div
         style={{
           fontSize: 17,
-          color: "#626963",
+          color: "#72747e",
           display: "flex",
           justifyContent: "space-between",
-          borderTop: "1px solid #dce2d4",
+          borderTop: "1px solid #ccccd1",
           paddingTop: 24,
         }}
       >

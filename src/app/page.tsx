@@ -22,6 +22,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { ButtonLink, Eyebrow, SectionHeading, FinalCTA } from "@/components/ui";
+import { HeroBackground } from "@/components/hero-background";
 import {
   HeroVisual,
   CpmsDashboard,
@@ -33,17 +34,16 @@ import {
   HeroHeadline,
   ProductDemo,
   Reveal,
-  WordRotator,
   WorkflowComparison,
 } from "@/components/interactive";
 export default function Home() {
   return (
     <>
       <section className="hero">
+        <HeroBackground />
         <div className="container-shell">
           <div className="hero-layout">
             <div className="hero-copy">
-              <Eyebrow>PURPOSEFUL TECHNOLOGY. REAL-WORLD WORK.</Eyebrow>
               <HeroHeadline />
               <p className="hero-description">
                 We build platforms that bring people, practice operations, and
@@ -56,7 +56,6 @@ export default function Home() {
                   Talk to our team
                 </ButtonLink>
               </div>
-              <WordRotator />
             </div>
             <HeroVisual />
           </div>
@@ -198,7 +197,7 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-      <section className="section-pad border-y border-line bg-[#f2f4ed]">
+      <section className="section-pad border-y border-line bg-object">
         <div className="container-shell">
           <div className="section-header-row mb-10">
             <SectionHeading
@@ -349,7 +348,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section-pad bg-[#f3f5ee] border-y border-line">
+      <section className="section-pad bg-object border-y border-line">
         <div className="container-shell">
           <SectionHeading
             eyebrow="LESS FRAGMENTED. MORE CONNECTED."
@@ -405,7 +404,7 @@ export default function Home() {
               </tbody>
             </table>
           </div>
-          <p className="mt-5 text-[13px] leading-6 text-muted">
+          <p className="mt-5 text-[13px] leading-6 text-body">
             An illustrative comparison of working patterns. Capabilities vary by
             product and configuration.
           </p>
@@ -468,7 +467,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="section-pad border-t border-line bg-[#eef2e7]">
+      <section className="section-pad border-t border-line bg-object">
         <div className="container-shell company-intro">
           <div>
             <Eyebrow>THE COMPANY BEHIND THE WORK</Eyebrow>
@@ -477,7 +476,7 @@ export default function Home() {
               <br />
               Build with precision.
             </h2>
-            <p className="mt-6 max-w-lg text-sm leading-8 text-muted">
+            <p className="mt-6 max-w-lg text-sm leading-8 text-body">
               We’re a software company focused on the operational work that
               deserves better tools: managing a workforce, running a practice,
               and connecting repetitive business processes.

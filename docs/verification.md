@@ -22,7 +22,17 @@ The checks cover:
 
 Automated axe checks cover detectable issues; they do not establish full WCAG conformance. Keyboard, touch, visual hierarchy, and responsive presentation also require browser inspection. Core Web Vitals and Lighthouse scores must be measured independently before reporting them.
 
-## Results
+## AWS palette update — 9 November 2026
+
+- `npm run typecheck`: passed.
+- `npm run build`: passed; all 13 Next.js entries generated.
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3002 npm run test:e2e -- --workers=2`: **29 passed, 10 intentionally skipped, 0 failed** in 55.1 seconds, against the production build. The skipped cases avoid repeating viewport-independent checks and desktop/mobile-specific interactions.
+- All six routes passed automated axe checks for the configured WCAG A/AA tags, metadata and overflow checks. Screenshots of all six pages and the footer were inspected at desktop and mobile sizes.
+- The homepage gradient uses the researched AWS 12-second `ease` pan. Browser checks verified actual movement, keyboard pause/resume, stable paused position, reduced-motion behavior, preserved user pause preference, and space between the pause button and hero copy.
+- Low-contrast small text on tinted surfaces uses body ink; object-surface links use the researched darker blue. Dark-section headings and footer text use the matching dark palette.
+- The dated [AWS reference](aws-color-reference.html) now records that the palette is applied locally. No production deployment or domain change was performed.
+
+## Previous implementation baseline
 
 Verified on October 23, 2026:
 

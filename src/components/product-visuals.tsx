@@ -78,7 +78,7 @@ export function CpmsDashboard({ compact = false }: { compact?: boolean }) {
           <div>
             <Search size={13} />
             <Bell size={13} />
-            <span className="avatar bg-blue-soft text-brand">JL</span>
+            <span className="avatar bg-blue-soft text-body">JL</span>
           </div>
         </div>
         <div className="dash-main">
@@ -257,7 +257,7 @@ export function WorkforcePreview() {
         ["AT", "Alex Taylor", "Design", "Review", "amber"],
       ].map(([initial, name, team, status, color]) => (
         <div className="employee-row" key={name}>
-          <span className={`avatar bg-${color}-soft text-${color}`}>
+          <span className={`avatar bg-${color}-soft text-body`}>
             {initial}
           </span>
           <div>

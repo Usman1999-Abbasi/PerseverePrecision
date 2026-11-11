@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg", apple: "/apple-icon" },
 };
 export const viewport: Viewport = {
-  themeColor: "#FAFAF7",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -47,7 +47,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={manrope.variable}>
-      <body>
+      {/* Extensions can add body attributes before React hydrates; descendants remain checked. */}
+      <body suppressHydrationWarning>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

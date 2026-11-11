@@ -101,13 +101,13 @@ export default function AiAgentsPage() {
               Start with the work <ArrowDown size={15} />
             </a>
           </div>
-          <div className="rounded-[28px] border border-[#e9ddcc] bg-[#f8f1e7] p-5 sm:p-8">
-            <div className="mb-6 flex items-center justify-between text-[13px] font-semibold tracking-[0.08em] text-[#84572d]">
+          <div className="rounded-[28px] border border-line bg-coral-soft p-5 sm:p-8">
+            <div className="mb-6 flex items-center justify-between text-[13px] font-semibold tracking-[0.08em] text-body">
               <span>AN EXAMPLE, NOT A BLACK BOX</span>
               <Bot size={18} />
             </div>
             <AutomationPreview />
-            <p className="mt-5 text-center text-[13px] text-muted">
+            <p className="mt-5 text-center text-[13px] text-body">
               Illustrative workflow · custom configuration required
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function AiAgentsPage() {
               >
                 <Icon
                   size={22}
-                  className="mt-1 shrink-0 text-[#926128]"
+                  className="mt-1 shrink-0 text-coral"
                   strokeWidth={1.6}
                 />
                 <div>
@@ -195,7 +195,7 @@ export default function AiAgentsPage() {
             ].map(({ title, text, icon: Icon }, index) => (
               <li key={title} className="relative flex gap-6 pb-9 last:pb-0">
                 <div className="relative">
-                  <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#e3d5bf] bg-[#f8f1e7] text-[#8f612f]">
+                  <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-coral-soft text-coral">
                     <Icon size={19} strokeWidth={1.6} />
                   </span>
                   {index < 3 && (
@@ -215,10 +215,10 @@ export default function AiAgentsPage() {
         </div>
       </section>
 
-      <section className="bg-[#222a31] py-20 text-white md:py-24">
+      <section className="bg-[#0F141A] py-20 text-white md:py-24">
         <div className="container-shell">
           <div className="max-w-2xl">
-            <Eyebrow className="text-[#b4c4d0]">
+            <Eyebrow className="text-[#A4A4AD]">
               How we approach the work
             </Eyebrow>
             <h2 className="section-title mt-5 text-white">
@@ -244,11 +244,11 @@ export default function AiAgentsPage() {
               ],
             ].map(([number, title, text]) => (
               <div key={number}>
-                <span className="font-mono text-xs text-[#a9c2d8]">
+                <span className="font-mono text-xs text-[#A4A4AD]">
                   {number}
                 </span>
-                <h3 className="mt-5 text-lg font-medium">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-[#c1cbd3]">{text}</p>
+                <h3 className="mt-5 text-lg font-medium text-white">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[#F9F9FB]">{text}</p>
               </div>
             ))}
           </div>

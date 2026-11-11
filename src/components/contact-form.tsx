@@ -12,11 +12,11 @@ type ContactFormProps = {
 };
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-[#d9dcd9] bg-white px-4 py-3 text-[16px] text-[#202521] outline-none transition placeholder:text-[#626d61] hover:border-[#a7ada7] focus:border-[#2458d3] focus:ring-4 focus:ring-[#2458d3]/10 disabled:opacity-60 aria-[invalid=true]:border-[#b33d32] aria-[invalid=true]:focus:ring-[#b33d32]/10";
+  "mt-2 w-full rounded-xl border border-line bg-white px-4 py-3 text-[16px] text-[#232b37] outline-none transition placeholder:text-muted hover:border-[#72747e] focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:opacity-60 aria-[invalid=true]:border-[#db0000] aria-[invalid=true]:focus:ring-[#db0000]/10";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (
-    <p id={id} className="mt-2 text-sm text-[#a52d26]">
+    <p id={id} className="mt-2 text-sm text-[#db0000]">
       {message}
     </p>
   ) : null;
@@ -101,19 +101,19 @@ export function ContactForm({
       <div
         ref={successRef}
         tabIndex={-1}
-        className="rounded-[28px] border border-[#dce4db] bg-white px-7 py-14 outline-none sm:px-10"
+        className="rounded-[28px] border border-line bg-white px-7 py-14 outline-none sm:px-10"
         role="status"
       >
-        <div className="mb-7 flex size-14 items-center justify-center rounded-full bg-[#eaf2e9] text-[#356a41]">
+        <div className="mb-7 flex size-14 items-center justify-center rounded-full bg-green-soft text-green">
           <Check size={26} aria-hidden="true" />
         </div>
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#356a41]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-green">
           Inquiry delivered
         </p>
         <h2 className="text-3xl font-medium tracking-[-0.04em]">
           Thank you for the context.
         </h2>
-        <p className="mt-4 max-w-md text-base leading-7 text-[#5b635d]">
+        <p className="mt-4 max-w-md text-base leading-7 text-muted">
           Your inquiry has been delivered to Persevere Precision. Our team can
           now review your needs and follow up using the email you provided.
         </p>
@@ -123,7 +123,7 @@ export function ContactForm({
             setSent(false);
             setSubmitError(null);
           }}
-          className="mt-8 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-[#2458d3] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2458d3]"
+          className="mt-8 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
           Return to your inquiry <ArrowUpRight size={16} aria-hidden="true" />
         </button>
@@ -135,13 +135,13 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-[28px] border border-[#dfe2dc] bg-white p-6 shadow-[0_12px_50px_-30px_rgba(30,45,35,0.15)] sm:p-9"
+      className="rounded-[28px] border border-line bg-white p-6 shadow-[0_12px_50px_-30px_rgba(22,29,38,0.15)] sm:p-9"
     >
-      <div className="mb-8 flex items-center justify-between gap-4 border-b border-[#e9ebe5] pb-6">
+      <div className="mb-8 flex items-center justify-between gap-4 border-b border-line pb-6">
         <h2 className="text-xl font-medium tracking-[-0.025em]">
           Tell us what you’re working on.
         </h2>
-        <span className="hidden shrink-0 text-xs text-[#626d61] sm:inline">
+        <span className="hidden shrink-0 text-xs text-muted sm:inline">
           * Required
         </span>
       </div>
@@ -149,11 +149,11 @@ export function ContactForm({
       {!deliveryAvailable && (
         <div
           role="status"
-          className="mb-7 flex gap-3 rounded-xl border border-[#ead8b5] bg-[#fcf6e9] p-4 text-sm leading-6 text-[#6f5424]"
+          className="mb-7 flex gap-3 rounded-xl border border-amber bg-amber-soft p-4 text-sm leading-6 text-[#232b37]"
         >
           <CircleAlert
             size={19}
-            className="mt-0.5 shrink-0"
+            className="mt-0.5 shrink-0 text-amber"
             aria-hidden="true"
           />
           <p>
@@ -244,8 +244,8 @@ export function ContactForm({
           <FieldError id="interest-error" message={errors.interest?.message} />
         </div>
         {interest === "cpms" && (
-          <div className="rounded-xl border border-[#dce6df] bg-[#f5f8f3] p-4 sm:p-5">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#477051]">
+          <div className="rounded-xl border border-line bg-[#f3f3f7] p-4 sm:p-5">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#232b37]">
               A little about your practice
             </p>
             <div className="grid gap-5 sm:grid-cols-[1.5fr_1fr]">
@@ -311,7 +311,7 @@ export function ContactForm({
                 />
               </div>
             </div>
-            <p className="mt-4 text-xs leading-5 text-[#5b6c5e]">
+            <p className="mt-4 text-xs leading-5 text-[#232b37]">
               CPMS is in private preview. This inquiry requests a conversation
               and demonstration, not access to a live public service.
             </p>
@@ -319,7 +319,7 @@ export function ContactForm({
         )}
         <div>
           <label htmlFor="contact-phone" className="text-sm font-medium">
-            Phone <span className="font-normal text-[#626d61]">(optional)</span>
+            Phone <span className="font-normal text-muted">(optional)</span>
           </label>
           <input
             id="contact-phone"
@@ -351,7 +351,7 @@ export function ContactForm({
           />
           <p
             id="message-help"
-            className="mt-2 text-xs leading-5 text-[#626d61]"
+            className="mt-2 text-xs leading-5 text-muted"
           >
             Please keep patient information, passwords, and other sensitive
             details out of your message.
@@ -363,17 +363,17 @@ export function ContactForm({
       {submitError && (
         <p
           role="alert"
-          className="mt-5 rounded-xl border border-[#efd6d1] bg-[#fff4f1] p-4 text-sm leading-6 text-[#a52d26]"
+          className="mt-5 rounded-xl border border-[#db0000] bg-[#ffe0e0] p-4 text-sm leading-6 text-[#232b37]"
         >
           {submitError}
         </p>
       )}
 
-      <div className="mt-7 border-t border-[#e9ebe5] pt-6">
+      <div className="mt-7 border-t border-line pt-6">
         <button
           type="submit"
           disabled={isSubmitting || !deliveryAvailable}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#2458d3] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1747b6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2458d3] disabled:cursor-not-allowed disabled:bg-[#e5e8e2] disabled:text-[#626b61] sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#232b37] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-[#dedee3] disabled:text-[#232b37] sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -392,7 +392,7 @@ export function ContactForm({
             "Inquiry delivery unavailable"
           )}
         </button>
-        <p className="mt-4 max-w-md text-xs leading-5 text-[#626d61]">
+        <p className="mt-4 max-w-md text-xs leading-5 text-muted">
           We’ll use the details you provide to understand and respond to your
           inquiry.
         </p>

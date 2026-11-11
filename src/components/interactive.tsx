@@ -65,52 +65,6 @@ export function HeroHeadline() {
     </h1>
   );
 }
-const promises = [
-  "Coordinate your workforce.",
-  "Connect practice operations.",
-  "Automate routine work.",
-];
-export function WordRotator() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    if (reduced || paused) return;
-    const timer = setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % promises.length);
-    }, 3800);
-    return () => clearInterval(timer);
-  }, [reduced, paused]);
-  return (
-    <div className="word-rotator">
-      <span className="sr-only">
-        Coordinate your workforce. Connect practice operations. Automate routine
-        work.
-      </span>
-      <span aria-hidden="true" className="rotator-line" />
-      <motion.span
-        key={index}
-        aria-hidden="true"
-        initial={false}
-        animate={reduced ? undefined : { opacity: [0, 1], y: [4, 0] }}
-        transition={{ duration: 0.4 }}
-      >
-        {promises[index]}
-      </motion.span>
-      {!reduced && (
-        <button
-          aria-label={
-            paused ? "Resume rotating phrase" : "Pause rotating phrase"
-          }
-          className="rotator-control"
-          onClick={() => setPaused((p) => !p)}
-        >
-          {paused ? <Play size={11} /> : <Pause size={11} />}
-        </button>
-      )}
-    </div>
-  );
-}
 export function CountUp({ value, label }: { value: number; label: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
@@ -157,7 +111,7 @@ export function WorkflowComparison() {
       <div className="workflow-example" aria-live="polite">
         <div className="workflow-example-heading">
           <span
-            className={`small-icon ${connected ? "bg-green-soft text-green" : "bg-coral-soft text-coral"}`}
+            className={`small-icon ${connected ? "bg-green-soft text-green" : "bg-coral-soft text-body"}`}
           >
             {connected ? <Workflow size={19} /> : <FileCheck2 size={19} />}
           </span>
@@ -401,7 +355,7 @@ export function ProductDemo() {
                   </h4>
                   <div className="sample-record">
                     <div
-                      className={`avatar ${product === 2 ? "bg-coral-soft text-coral" : "bg-blue-soft text-brand"}`}
+                      className={`avatar ${product === 2 ? "bg-coral-soft text-body" : "bg-blue-soft text-body"}`}
                     >
                       {product === 2 ? <MessageIcon /> : "AM"}
                     </div>
@@ -502,7 +456,7 @@ export function ProductDemo() {
                         animate={{ x: 0, y: 0 }}
                         transition={{ duration: 0.8 }}
                       >
-                        <MousePointer2 fill="#202A39" size={22} />
+                        <MousePointer2 fill="#161D26" size={22} />
                         <span>Guided tour</span>
                       </motion.div>
                     )}
