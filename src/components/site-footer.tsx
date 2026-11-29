@@ -7,30 +7,35 @@ const socialLinks = [
     label: "LinkedIn",
     href: "https://pk.linkedin.com/company/persevere-precision-technologies",
     icon: LinkedinIcon,
+    modifier: "social-link--linkedin",
   },
   {
     label: "X",
     href: "https://x.com/persevere_tech",
     icon: XIcon,
+    modifier: "social-link--x",
   },
   {
     label: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61596938820666",
     icon: FacebookIcon,
+    modifier: "social-link--facebook",
   },
   {
     label: "Instagram",
     href: "https://www.instagram.com/persevere_precision_tech/",
     icon: InstagramIcon,
+    modifier: "social-link--instagram",
   },
   {
     label: "YouTube",
     href: "https://www.youtube.com/channel/UCw-l519r8UMMiIFlWUUaKnA",
     icon: YoutubeIcon,
+    modifier: "social-link--youtube",
   },
 ] as const;
 
-function LinkedinIcon({ size = 18 }: { size?: number }) {
+function LinkedinIcon({ size = 19 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -44,7 +49,7 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-function FacebookIcon({ size = 18 }: { size?: number }) {
+function FacebookIcon({ size = 19 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -58,7 +63,7 @@ function FacebookIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-function XIcon({ size = 18 }: { size?: number }) {
+function XIcon({ size = 17 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -72,7 +77,7 @@ function XIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-function InstagramIcon({ size = 18 }: { size?: number }) {
+function InstagramIcon({ size = 19 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -80,17 +85,17 @@ function InstagramIcon({ size = 18 }: { size?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.8}
       aria-hidden="true"
     >
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <circle cx="12" cy="12" r="4.1" />
-      <circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none" />
+      <rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.2" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none" />
     </svg>
   );
 }
 
-function YoutubeIcon({ size = 18 }: { size?: number }) {
+function YoutubeIcon({ size = 19 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -123,15 +128,15 @@ export function SiteFooter() {
               <Mail size={15} />
               info@persevereprecision.com
             </a>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              {socialLinks.map(({ label, href, icon: Icon }) => (
+            <div className="social-row">
+              {socialLinks.map(({ label, href, icon: Icon, modifier }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Persevere Precision on ${label}`}
-                  className="flex size-9 items-center justify-center rounded-full border border-line text-white transition hover:bg-white hover:text-ink"
+                  className={`social-link ${modifier}`}
                 >
                   <Icon />
                   <span className="sr-only"> (opens in a new tab)</span>

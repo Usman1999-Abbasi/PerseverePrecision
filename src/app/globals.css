@@ -371,7 +371,7 @@ button:disabled {
   margin-bottom: 24px;
   color: #fff;
 }
-.site-footer a:not(.wordmark) {
+.site-footer a:not(.wordmark):not(.social-link) {
   color: var(--color-muted);
   display: flex;
   align-items: center;
@@ -380,8 +380,71 @@ button:disabled {
   margin-bottom: 16px;
   font-size: 13px;
 }
-.site-footer a:hover {
+.site-footer a:not(.social-link):hover {
   color: #fff;
+}
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.social-link {
+  --brand: #ffffff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff2b;
+  background: #ffffff0d;
+  color: #e4e4ea;
+  transition:
+    background-color 0.22s ease,
+    background-image 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+.social-link:hover,
+.social-link:focus-visible {
+  color: #fff;
+  border-color: transparent;
+  background-color: var(--brand);
+  transform: translateY(-2px) scale(1.05);
+}
+.social-link:active {
+  transform: translateY(0) scale(0.96);
+}
+.social-link--linkedin {
+  --brand: #0a66c2;
+}
+.social-link--facebook {
+  --brand: #1877f2;
+}
+.social-link--youtube {
+  --brand: #ff0000;
+}
+.social-link--x:hover,
+.social-link--x:focus-visible {
+  background-color: #ffffff;
+  color: #0f141a;
+}
+.social-link--instagram:hover,
+.social-link--instagram:focus-visible {
+  background-color: transparent;
+  background-image: linear-gradient(
+    45deg,
+    #feda75 0%,
+    #fa7e1e 28%,
+    #d62976 55%,
+    #962fbf 77%,
+    #4f5bd5 100%
+  );
 }
 .final-cta {
   position: relative;
