@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight, Blocks, HeartPulse, UsersRound } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { isProductInterest } from "@/lib/contact-schema";
-import { getContactDestination } from "@/lib/contact-delivery";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -88,10 +87,7 @@ export default async function ContactPage({
           </div>
 
           <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1">
-            <ContactForm
-              initialInterest={initialInterest}
-              deliveryAvailable={getContactDestination() !== null}
-            />
+            <ContactForm initialInterest={initialInterest} />
           </div>
 
           <div className="space-y-7 border-t border-line pt-8 lg:col-start-1 lg:row-start-2 lg:mt-12">
