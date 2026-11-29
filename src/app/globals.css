@@ -2885,7 +2885,7 @@ details[open] {
   font-size: 17px;
 }
 .hero-actions .button {
-  font-size: 14px;
+  font-size: 16px;
 }
 .product-description > p {
   font-size: 16px;
@@ -2906,7 +2906,7 @@ details[open] {
   font-size: 14px;
 }
 .comparison-footnote {
-  font-size: 13px;
+  font-size: 14px;
 }
 .section-header-row > p {
   font-size: 16px;
@@ -2915,7 +2915,7 @@ details[open] {
   font-size: 14px;
 }
 .preview-chip {
-  font-size: 11px;
+  font-size: 13px;
 }
 .demo-sidebar > p {
   font-size: 15px;
@@ -2924,41 +2924,41 @@ details[open] {
   font-size: 14px;
 }
 .demo-availability {
-  font-size: 11px;
-}
-.demo-workspace-toolbar > span:first-child {
   font-size: 13px;
 }
+.demo-workspace-toolbar > span:first-child {
+  font-size: 14px;
+}
 .sample-pill {
-  font-size: 10px;
+  font-size: 12px;
 }
 .stage-label {
-  font-size: 11px;
+  font-size: 13px;
 }
 .sample-record strong {
   font-size: 14px;
 }
 .sample-record small {
-  font-size: 12px;
+  font-size: 13px;
 }
 .record-status {
-  font-size: 11px;
+  font-size: 13px;
 }
 .sample-checklist > span {
-  font-size: 13px;
+  font-size: 14px;
 }
 .demo-action-wrap .button {
   font-size: 14px;
 }
 .demo-controls > button {
-  font-size: 13px;
+  font-size: 14px;
   min-height: 34px;
 }
 .demo-success p:not(.eyebrow) {
   font-size: 14px;
 }
 .demo-note {
-  font-size: 12px;
+  font-size: 13px;
 }
 .demo-success .text-action {
   font-size: 14px;
@@ -2967,10 +2967,10 @@ details[open] {
   font-size: 16px;
 }
 .bento-workflow > div {
-  font-size: 13px;
+  font-size: 14px;
 }
 .approval-mini {
-  font-size: 12px;
+  font-size: 13px;
 }
 .workflow-table th {
   font-size: 14px;
@@ -2994,7 +2994,7 @@ details[open] {
   font-size: 15px;
 }
 .site-footer .footer-label {
-  font-size: 12px;
+  font-size: 13px;
 }
 @media (min-width: 768px) {
   .cpms-dashboard:not(.is-compact) {
@@ -3144,112 +3144,35 @@ details[open] {
   }
 }
 @media (max-width: 640px) {
-  .hero-description {
-    font-size: 14px;
-  }
   .hero-actions .button {
-    font-size: 11px;
     min-height: 48px;
     padding-inline: 13px;
     gap: 9px;
   }
-
-
-  .hero-foundation > p {
-    font-size: 13px;
-  }
-  .hero-foundation > div > span {
-    font-size: 13px;
-  }
-  .section-header-row > p {
-    font-size: 14px;
-  }
-  .product-description > p {
-    font-size: 14px;
-  }
-  .product-description .text-action {
-    font-size: 12px;
-  }
-  .product-description .text-action.ml-5 {
-    margin-left: 15px;
-  }
   .comparison-switch button {
-    font-size: 11px;
     padding-inline: 10px;
   }
   .workflow-example-heading h3 {
     font-size: 17px;
   }
-  .workflow-example-heading p {
-    font-size: 11px;
-  }
-  .before-after-steps strong {
-    font-size: 13px;
-  }
-  .before-after-steps p {
-    font-size: 12px;
-  }
-  .comparison-footnote {
-    font-size: 11px;
-  }
   .demo-tabs > button {
-    font-size: 10px;
     padding-inline: 7px;
     min-height: 52px;
   }
-  .demo-sidebar li {
-    font-size: 9px;
-  }
-  .preview-chip {
-    font-size: 9px;
-  }
-  .demo-availability {
-    font-size: 9px;
-  }
-  .demo-workspace-toolbar > span:first-child {
-    font-size: 10px;
-  }
-  .sample-pill {
-    font-size: 7px;
-  }
   .sample-record small {
-    font-size: 8px;
     line-height: 1.8;
   }
-  .record-status {
-    font-size: 7px;
-  }
-  .sample-checklist > span {
-    font-size: 11px;
-  }
   .demo-controls > button {
-    font-size: 11px;
     min-height: 38px;
   }
   .demo-progress {
     width: 40px;
   }
-  .bento-tile p {
-    font-size: 14px;
-  }
-  .bento-workflow > div {
-    font-size: 7px;
-  }
-  .workflow-table th {
-    font-size: 10px;
-  }
-  .workflow-table td {
-    font-size: 11px;
-  }
-  .engineering-principles p {
-    font-size: 14px;
+  .product-description .text-action.ml-5 {
+    margin-left: 15px;
   }
   .site-footer a:not(.wordmark) {
-    font-size: 13px;
     line-height: 1.8;
-  }
-  .site-footer .footer-label {
-    font-size: 11px;
   }
 }
 @media (max-width: 640px) {

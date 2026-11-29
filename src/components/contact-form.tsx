@@ -108,14 +108,19 @@ export function ContactForm({
           <Check size={26} aria-hidden="true" />
         </div>
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-green">
-          Inquiry delivered
+          {interest === "cpms"
+            ? "Demo request received"
+            : "Inquiry delivered"}
         </p>
         <h2 className="text-3xl font-medium tracking-[-0.04em]">
-          Thank you for the context.
+          {interest === "cpms"
+            ? "Your CPMS demo request is on its way to our team."
+            : "Thank you for the context."}
         </h2>
         <p className="mt-4 max-w-md text-base leading-7 text-muted">
-          Your inquiry has been delivered to Persevere Precision. Our team can
-          now review your needs and follow up using the email you provided.
+          {interest === "cpms"
+            ? "A member of our team will reach out within 1 business day at the email you provided to schedule your CPMS walkthrough."
+            : "Your inquiry has been delivered to our team. We'll follow up within 1 business day at the email you provided."}
         </p>
         <button
           type="button"
