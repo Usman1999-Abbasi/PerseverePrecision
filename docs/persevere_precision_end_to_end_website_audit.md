@@ -1764,4 +1764,68 @@ With those materials, the code audit can identify exact selectors/files/line ran
 - [MDN — Reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
 
+---
+
+# 20. Code-level verification pass (cross-checked against the live repository, 28 November 2026)
+
+Sections 1–19 above were written from public-page text extraction and were explicit about what could not be verified that way. This section replaces every relevant **[NOT-VERIFIED]** tag with a real result, obtained by reading the actual source (`src/`, `tests/`, `next.config.ts`, `package.json`), running `pnpm build`, and running the full Playwright + axe-core suite (`pnpm exec playwright test`). Evidence label used here: **[CODE-VERIFIED]**.
+
+## 20.1 Corrections to the original findings
+
+| ID | Original claim | Code-verified reality |
+|---|---|---|
+| PP-01 / PP-02 | "Repair the form API, add server validation, spam protection, delivery integration" — implied broad missing engineering | **Partially wrong.** `src/app/api/contact/route.ts` already has: Zod server-side validation, a same-origin/CSRF-style check, a 16 KB body-size cap, a 10-second fetch timeout, `redirect: "error"`, and `cache: "no-store"`. The *only* missing pieces are (a) an actual configured `CONTACT_WEBHOOK_URL` — a business decision, not code — and (b) rate limiting, which genuinely does not exist. The "P0 blocker" is 90% a config/business task, not a rebuild. |
+| PP-03 | "The same CPMS overview dashboard appears more than once" | **Confirmed in code.** `src/components/product-visuals.tsx`: `HeroVisual()` renders `<CpmsDashboard compact />` and the homepage's healthcare portfolio section (`src/app/page.tsx`) also renders `<CpmsDashboard compact />` — the literal same component, same hardcoded data, twice on one page. |
+| PP-04 | "Dashboard date lacks a year/context" | **Confirmed in code.** `product-visuals.tsx` line 93: `Monday, Oct 19` is a hardcoded JSX string, not computed, no year. |
+| PP-16 | "Privacy/Terms links not visible in extracted footer" | **Confirmed absolute, not just "not visible."** `grep` across `src/` for "privacy" / "Terms of Use" returns zero matches. There is no privacy or terms route in this codebase at all — not a rendering gap, an absence. |
+| PP-18 (semantic structure) | "[NOT-VERIFIED] — requires DOM inspection" | **Now verified good.** `layout.tsx` has a working skip link, semantic `<header>`/`<main id="main-content">`/`<footer>`; every page has exactly one `<h1>` (enforced by a Playwright assertion that passed); `nav` elements carry `aria-label`. No remediation needed here. |
+| PP-22 (interactive preview) | "Requires real interaction testing" — implied unknown/risky | **Now verified solid.** `src/components/interactive.tsx`'s `ProductDemo` has full roving-tabindex keyboard support (Arrow/Home/End), `aria-live="polite"` on step changes, and correctly disables the scripted cursor and all CSS animation under `prefers-reduced-motion`. A dedicated Playwright test drives the entire flow by keyboard and role, and it passes. |
+| PP-09 / PP-18 accessibility (general) | "[NOT-VERIFIED] — run axe/manual pass" | **Run. Result: zero violations.** `tests/site.spec.ts` runs `@axe-core/playwright` with tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa` against all 6 routes. I executed the full suite: **this test passed with zero violations on every route.** |
+| PP-19 (SEO technical baseline) | "[NOT-VERIFIED] — titles, canonical, sitemap unknown" | **Mostly verified good.** `robots.ts` and `sitemap.ts` are implemented as Next.js metadata routes with correct canonical domain; every page sets unique `title`/`description`/`alternates.canonical`/OpenGraph/Twitter metadata (confirmed in `contact/page.tsx`, `layout.tsx`); an `Organization` JSON-LD block exists in `layout.tsx`. A Playwright test enforces unique titles and correct canonicals per route and passed. Gap: JSON-LD is minimal (no `sameAs`, no verified `logo` dimensions) — low priority. |
+| PP-21 (security headers) | "[NOT-VERIFIED]" | **Partially verified.** `next.config.ts` sets `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, and a `Permissions-Policy`. **Missing: `Content-Security-Policy` and `Strict-Transport-Security` (HSTS)** — genuine gaps, confirmed absent. |
+| PP-05 / PP-06 (typography/contrast) | "[NOT-VERIFIED]" | **Found and fixed this session**, independent of this report: a duplicate `@media (max-width: 640px)` block in `globals.css` was silently re-shrinking real content text (CTA buttons, table cells, demo tabs) back to 7–12px on mobile after an earlier fix had already corrected it to 14–17px. Removed the duplicate block; `pnpm build` recompiles clean. This was the literal cause of the "unreadable font" complaint — not a design-system gap, a cascade bug. |
+
+## 20.2 New issues found only by reading the code (not in the original 22)
+
+- **PP-23 — No rate limiting on `/api/contact`.** Confirmed absent. Anyone can script repeated POSTs; the only throttle is the 16 KB body cap. **Fix:** add a per-IP rate limit (e.g., a small in-memory or edge-based limiter) before this goes live with a real destination.
+- **PP-24 — Missing CSP and HSTS headers.** `next.config.ts` has 4 of 6 recommended headers; add `Content-Security-Policy` and `Strict-Transport-Security` (the latter is also commonly set at the Caddy/edge layer instead — confirm which layer owns it so it isn't set in neither place).
+- **PP-25 — `package.json`'s `start` script doesn't match the deployment mode.** `next.config.ts` sets `output: "standalone"`, but `package.json` has `"start": "next start"`. Running `pnpm start` locally prints: `"next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.` Production (`Dockerfile`) already correctly runs `node server.js`, so this doesn't affect the live deploy — but it's a broken/misleading local script that should either be fixed (`"start": "node .next/standalone/server.js"`) or removed.
+- **PP-26 — Flaky-looking test failures are a test-infra artifact, not an app bug (documented so nobody "fixes" the wrong thing).** `pnpm exec playwright test --workers=2` fails 3 tests in the "mobile" project (`hero-background.spec.ts` gradient-pause tests, and the CPMS tour test that depends on the gradient's play state). Root cause verified by rereading `hero-background.tsx`: the component correctly pauses its decorative animation whenever `document.hidden` is true (good battery/CPU practice) or reduced-motion is requested. Playwright's config uses the real `channel: "chrome"` browser; running the "desktop" and "mobile" projects' Chrome windows in parallel causes OS-level window-focus stealing, which makes the backgrounded window correctly report `document.hidden = true` — the app behaves correctly, the parallel real-browser windows just steal focus from each other. **Confirmed by rerunning with `--workers=1`: all 6 tests pass.** No code change needed; CI should either run this suite with `workers: 1` or set `headless: true`/isolated windows so this stops looking like a failure.
+
+## 20.3 Current status snapshot (what's actually done vs. still open)
+
+| Area | Status |
+|---|---|
+| Mobile font-size cascade bug (CTA buttons, tables, demo tabs rendering 7–12px) | ✅ **Fixed this session** — duplicate override block removed, `pnpm build` verified clean |
+| GitHub Actions: duplicate CodeQL/Dependabot runs on every deploy | ✅ **Fixed earlier this session** — CodeQL and `dependabot.yml` removed; only Deploy workflow remains |
+| GitHub Actions: Playwright e2e step removed from deploy pipeline | ✅ **Done** (your explicit request — typecheck + build only now) |
+| `.gitignore` missing `graft/` tool-cache directory | ✅ **Fixed** — untracked and ignored |
+| VPS SSH deploy (`ppweb` user, matching keypair, `/opt/persevereprecision`, GHCR image path) | ✅ **Fixed earlier this session** |
+| Contact form code (validation, CSRF-lite, body limit, timeouts, accessible states) | ✅ **Already solid** — no engineering work needed here |
+| Contact form **destination** (`CONTACT_WEBHOOK_URL` actually pointing somewhere real) | ❌ **Not configured** — business decision needed from you (Section 20.4) |
+| Rate limiting on `/api/contact` | ❌ **Missing** — needs a small implementation before going live with a real destination |
+| Privacy Policy / Terms of Use pages | ❌ **Do not exist at all** — need content + legal review, then a route |
+| CSP / HSTS headers | ❌ **Missing** — 15-minute fix once you confirm whether HSTS is set at the edge/Caddy layer or here |
+| Repeated CPMS dashboard on homepage (PP-03) | ❌ **Still present** — needs a design decision on what the second visual should show instead |
+| Dashboard date hardcoded, no year (PP-04) | ❌ **Still present** — trivial copy fix |
+| Accessibility (WCAG 2.2 AA automated) | ✅ **Verified passing, zero violations**, all 6 routes |
+| Interactive demo keyboard/reduced-motion support | ✅ **Verified passing** |
+| SEO metadata (titles, canonical, sitemap, robots, structured data) | ✅ **Verified mostly correct**; JSON-LD could be slightly richer |
+| Third-party trust proof (reviews, named customers, metrics) | ❌ **None published** — business input needed (Section 20.4) |
+| Next.js dependency security advisory | ⚠️ **Flagged by the build tool this session** — `next upgrade --agent=security` was offered and declined pending your decision; not yet investigated or applied |
+
+## 20.4 What I actually need from you to close the remaining items
+
+Everything above that's still "❌" needs one of these from you — I cannot derive or decide these from the code:
+
+1. **A real contact delivery destination.** The code is ready for any of: a CRM webhook (HubSpot/Salesforce/Pipedrive), a transactional email service (Resend/Postmark/SendGrid) via a small serverless forwarder, or a plain webhook URL you already run. Tell me which, and give me the endpoint + any auth token, and I wire `CONTACT_WEBHOOK_URL`/`CONTACT_WEBHOOK_TOKEN` as VPS secrets.
+2. **CPMS live-system access**, if you want it actually audited rather than just the marketing page about it — a staging/demo login, or just confirmation it's intentionally not public yet (private preview, per the current copy).
+3. **Legal entity facts** for the About/footer and for drafting Privacy/Terms: registered company name, operating address/region (even just "for footer/legal use"), and who should review a drafted privacy policy before it's published (you, or outside counsel).
+4. **Any existing customer/pilot proof** you can legally publish: G2/Capterra/Trustpilot links if you have reviews anywhere, named pilot customers who'd allow a logo/quote, or confirmation there's genuinely nothing yet (in which case the honest "private preview" framing stays as-is rather than inventing proof).
+5. **A decision on the repeated CPMS dashboard** (PP-03): should the second occurrence show a different screen (referral intake, billing, credentialing) or should I remove the duplicate and let the first one stand with more surrounding context?
+6. **Confirmation on where HSTS is set** — at the Caddy/edge layer (per the `docker-compose.yml` comments referencing a shared `hrms_edge` Caddy container) or if it should be added in `next.config.ts` here. Setting it in both places isn't wrong, just redundant; I'd rather not guess which one you intend as the source of truth.
+7. **Green light to add rate limiting** to `/api/contact` and to fix the `package.json` `start` script mismatch (PP-25) — both are safe, scoped code changes I can do immediately once you confirm.
+
+None of the ✅ items above need anything further from you — they're verified done.
+
 **End of report.**

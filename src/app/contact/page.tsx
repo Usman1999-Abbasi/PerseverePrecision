@@ -79,6 +79,12 @@ export default async function ContactPage({
               Tell us what your team needs to coordinate, simplify, or connect.
               We’ll start with the workflow.
             </p>
+            <a
+              href="mailto:info@persevereprecision.com"
+              className="text-action mt-6"
+            >
+              info@persevereprecision.com
+            </a>
           </div>
 
           <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1">

@@ -70,10 +70,12 @@ test("configured form validates, preserves details after delivery failure, and c
   );
   await page.getByRole("button", { name: "Send inquiry" }).click();
   await expect(
-    page.getByText("Inquiry delivered", { exact: true }),
+    page.getByText("Demo request received", { exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Thank you for the context." }),
+    page.getByRole("heading", {
+      name: "Your CPMS demo request is on its way to our team.",
+    }),
   ).toBeVisible();
   await expect(page.getByRole("status")).toBeFocused();
 });
