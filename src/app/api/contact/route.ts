@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Inquiry delivery is currently unavailable. Your message has not been sent. Please try again later.",
+          "We couldn't send this through the form just now. Please email us directly at info@persevereprecision.com and we'll get back to you shortly.",
       },
       { status: 503 },
     );

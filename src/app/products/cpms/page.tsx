@@ -211,17 +211,11 @@ export default function CpmsPage() {
                 Request a CPMS demo
               </ButtonLink>
             </div>
-            <p className="mt-4 text-xs leading-6 text-muted">
-              Comprehensive Practice Management System.
-              <br />
-              In development. Not yet a publicly launched service.
-            </p>
           </div>
         </div>
         <div className="mt-12 rounded-[24px] border border-line bg-green-soft p-3 sm:p-6 md:mt-16 md:p-9">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 px-2 text-[11px] font-medium text-body">
             <span>A CLEARER PICTURE OF YOUR PRACTICE</span>
-            <span>Illustrative dashboard · sample data</span>
           </div>
           <CpmsDashboard />
         </div>

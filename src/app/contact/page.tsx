@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight, Blocks, HeartPulse, UsersRound } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { isProductInterest } from "@/lib/contact-schema";
-import { getContactDestination } from "@/lib/contact-delivery";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Let’s talk about your workflow | Persevere Precision",
     description:
-      "Explore Enterprise HRMS, request a CPMS demo, or discuss an AI workflow. Start with the work your team needs to improve.",
+      "Explore Persevere HCM, request a CPMS demo, or discuss an AI workflow. Start with the work your team needs to improve.",
     url: "https://persevereprecision.com/contact",
     type: "website",
     siteName: "Persevere Precision",
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Let’s talk about your workflow | Persevere Precision",
     description:
-      "Explore Enterprise HRMS, request a CPMS demo, or discuss an AI workflow.",
+      "Explore Persevere HCM, request a CPMS demo, or discuss an AI workflow.",
     images: ["/opengraph-image"],
   },
 };
@@ -34,7 +33,7 @@ const conversations = [
   {
     icon: UsersRound,
     title: "Workforce operations",
-    detail: "Explore Enterprise HRMS for your organization.",
+    detail: "Explore Persevere HCM for your organization.",
     href: "/products/hrms",
     color: "text-brand bg-blue-soft",
   },
@@ -88,10 +87,7 @@ export default async function ContactPage({
           </div>
 
           <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1">
-            <ContactForm
-              initialInterest={initialInterest}
-              deliveryAvailable={getContactDestination() !== null}
-            />
+            <ContactForm initialInterest={initialInterest} />
           </div>
 
           <div className="space-y-7 border-t border-line pt-8 lg:col-start-1 lg:row-start-2 lg:mt-12">

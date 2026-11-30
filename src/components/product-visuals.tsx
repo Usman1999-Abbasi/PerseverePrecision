@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Activity,
   ArrowDown,
@@ -5,7 +6,6 @@ import {
   Bell,
   CalendarDays,
   Check,
-  CheckCheck,
   ChevronDown,
   CircleDollarSign,
   ClipboardList,
@@ -49,9 +49,9 @@ export function CpmsDashboard({ compact = false }: { compact?: boolean }) {
           <span className="dash-brand-dot" />
         </div>
         <div className="dash-practice">
-          <span className="avatar bg-green-soft text-green">W</span>
+          <span className="avatar bg-green-soft text-green">S</span>
           <div>
-            Willow Practice<small>Illustrative workspace</small>
+            Sample Practice<small>Illustrative workspace</small>
           </div>
           <ChevronDown size={12} />
         </div>
@@ -78,7 +78,9 @@ export function CpmsDashboard({ compact = false }: { compact?: boolean }) {
           <div>
             <Search size={13} />
             <Bell size={13} />
-            <span className="avatar bg-blue-soft text-body">JL</span>
+            <span className="avatar bg-blue-soft text-body">
+              <UsersRound size={12} />
+            </span>
           </div>
         </div>
         <div className="dash-main">
@@ -137,27 +139,9 @@ export function CpmsDashboard({ compact = false }: { compact?: boolean }) {
                 ))}
               </div>
               {[
-                [
-                  "09:00",
-                  "AM",
-                  "Alex Morgan",
-                  "Follow-up · Dr. Jamie Lee",
-                  "blue",
-                ],
-                [
-                  "10:30",
-                  "AM",
-                  "Sam Taylor",
-                  "Assessment · Dr. Casey Reed",
-                  "green",
-                ],
-                [
-                  "11:15",
-                  "AM",
-                  "Jordan Blake",
-                  "Initial visit · Dr. Jamie Lee",
-                  "amber",
-                ],
+                ["09:00", "AM", "Patient A", "Follow-up visit", "blue"],
+                ["10:30", "AM", "Patient B", "Assessment visit", "green"],
+                ["11:15", "AM", "Patient C", "Initial visit", "amber"],
               ].map(([time, ampm, name, detail, color]) => (
                 <div className="dash-appointment" key={name}>
                   <time>
@@ -226,59 +210,27 @@ export function CpmsDashboard({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-export function WorkforcePreview() {
+export function HcmPlatformOverview({
+  bare = false,
+  priority = false,
+}: {
+  bare?: boolean;
+  priority?: boolean;
+}) {
   return (
-    <div
-      className="workforce-preview"
-      role="img"
-      aria-label="Conceptual Enterprise HRMS employee lifecycle preview with synthetic team data"
-    >
-      <div className="preview-topline">
-        <span>
-          <span className="tiny-logo">p</span>Enterprise HRMS
-        </span>
-        <span className="mini-status">WORKSPACE</span>
-      </div>
-      <div className="workforce-head">
-        <div>
-          <p>THE PEOPLE BEHIND THE WORK</p>
-          <h3>A more connected team.</h3>
-        </div>
-        <UsersRound size={23} />
-      </div>
-      <div className="workforce-tabs">
-        <span className="active">Team overview</span>
-        <span>Employee lifecycle</span>
-        <span>Performance</span>
-      </div>
-      {[
-        ["JL", "Jamie Lee", "Product & engineering", "Onboarding", "blue"],
-        ["CR", "Casey Reed", "Operations", "Active", "green"],
-        ["AT", "Alex Taylor", "Design", "Review", "amber"],
-      ].map(([initial, name, team, status, color]) => (
-        <div className="employee-row" key={name}>
-          <span className={`avatar bg-${color}-soft text-body`}>
-            {initial}
-          </span>
-          <div>
-            <strong>{name}</strong>
-            <small>{team}</small>
-          </div>
-          <span className={`employee-status ${color}`}>{status}</span>
-        </div>
-      ))}
-      <div className="lifecycle">
-        <span>
-          <CheckCheck size={13} />
-          Workplace operations
-        </span>
-        <span>
-          <Activity size={13} />
-          Performance
-        </span>
-      </div>
-      <p className="visual-caption">Conceptual interface · Sample team</p>
-    </div>
+    <figure className={`hcm-overview-card ${bare ? "is-bare" : ""}`}>
+      <Image
+        src="/images/persevere-hcm-platform-overview.png"
+        alt="Persevere HCM product overview: the HR Command Center dashboard, a mobile My Space view, and the platform's nine areas  Core HR, Time & Attendance, Payroll & Rewards, Performance & Growth, Projects & Work, Finance, Communication, Governance & Settings, and My Space."
+        width={1672}
+        height={941}
+        sizes="(max-width: 1150px) 100vw, 620px"
+        className="hcm-overview-image"
+        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+      />
+      {!bare && <figcaption>Persevere HCM product overview</figcaption>}
+    </figure>
   );
 }
 export function AutomationPreview() {
@@ -341,26 +293,25 @@ export function HeroVisual() {
       <div className="visual-coordinate">01 / CONNECTED BY DESIGN</div>
       <div className="hero-workforce">
         <div className="floating-label">
-          <span className="small-icon bg-blue-soft text-brand">
-            <UsersRound size={15} />
+          <span className="small-icon bg-green-soft text-green">
+            <Activity size={15} />
           </span>
-          <span>WORKFORCE</span>
+          <span>PRACTICE OPS</span>
           <span className="live-dot" />
         </div>
         <div className="flex items-center justify-between gap-6">
           <div className="avatar-stack">
-            <span>JL</span>
-            <span>CR</span>
-            <span>AT</span>
-            <span>+3</span>
+            <span className="bg-green-soft">
+              <Activity size={12} />
+            </span>
           </div>
           <span className="team-connected">
-            <Check size={12} /> One connected team
+            <Check size={12} /> Practice workflows, connected
           </span>
         </div>
       </div>
       <div className="hero-dashboard">
-        <CpmsDashboard compact />
+        <HcmPlatformOverview bare priority />
       </div>
       <div className="hero-automation">
         <div className="floating-label">

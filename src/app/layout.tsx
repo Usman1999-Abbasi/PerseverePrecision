@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Persevere Precision",
   },
   description:
-    "Purposeful software for workforce management, healthcare practice operations, and AI automation. Explore Enterprise HRMS, CPMS, and custom AI workflows.",
+    "Purposeful software for workforce management, healthcare practice operations, and AI automation. Explore Persevere HCM, CPMS, and custom AI workflows.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

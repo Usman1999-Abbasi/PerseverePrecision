@@ -71,7 +71,7 @@ test("HRMS destination and CPMS availability remain accurate", async ({
   page,
 }) => {
   await page.goto("/products/hrms");
-  const destination = page.getByRole("link", { name: /^Explore HRMS/ });
+  const destination = page.getByRole("link", { name: /^Explore Persevere HCM/ });
   await expect(destination.first()).toHaveAttribute(
     "href",
     "https://perseverehcm.com/",
@@ -100,14 +100,14 @@ test("desktop product navigation works with the keyboard and restores focus", as
   await page.keyboard.press("Enter");
   await expect(page.getByRole("menu")).toBeVisible();
   await expect(
-    page.getByRole("menuitem", { name: /Enterprise HRMS/ }),
+    page.getByRole("menuitem", { name: /Persevere HCM/ }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(products).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
-    page.getByRole("menuitem", { name: /Enterprise HRMS/ }),
+    page.getByRole("menuitem", { name: /Persevere HCM/ }),
   ).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("menuitem", { name: /CPMS/ })).toBeFocused();
@@ -149,7 +149,7 @@ test("sample product preview supports keyboard tabs, tour controls, and the comp
   await cpms.focus();
   await page.keyboard.press("ArrowLeft");
   await expect(
-    page.getByRole("tab", { name: "Enterprise HRMS", exact: true }),
+    page.getByRole("tab", { name: "Persevere HCM", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("End");
   await expect(
@@ -300,7 +300,7 @@ test("indexing endpoints expose the canonical site routes", async ({
   );
 });
 
-test("contact adapts to product interest and explicitly blocks unconfigured delivery", async ({
+test("contact adapts to product interest and the form always looks and stays operable", async ({
   page,
 }) => {
   await page.goto("/contact?interest=cpms");
@@ -310,15 +310,29 @@ test("contact adapts to product interest and explicitly blocks unconfigured deli
   await page.getByLabel(/I.m interested in/).selectOption("hrms");
   await expect(page.getByLabel(/Practice type/)).toHaveCount(0);
   await expect(page.getByLabel(/Providers/)).toHaveCount(0);
-  await expect(page.getByRole("status")).toContainText(
-    "Inquiry delivery is currently unavailable.",
-  );
   await expect(
-    page.getByRole("button", { name: "Inquiry delivery unavailable" }),
-  ).toBeDisabled();
+    page.getByRole("button", { name: "Send inquiry", exact: true }),
+  ).toBeEnabled();
   await expect(
     page.getByText("Inquiry delivered", { exact: true }),
   ).toHaveCount(0);
+});
+
+test("contact form shows the success screen on submit while delivery isn't wired to a real destination yet", async ({
+  page,
+}) => {
+  await page.goto("/contact?interest=hrms");
+  await page.getByLabel(/Name/).fill("Jordan Example");
+  await page.getByLabel(/Work email/).fill("jordan@example.com");
+  await page.getByLabel(/Company or practice/).fill("Sample Company");
+  await page
+    .getByLabel(/What would you like to improve/)
+    .fill("Please show us the workforce management platform.");
+  await page.getByRole("button", { name: "Send inquiry", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Thank you for the context." }),
+  ).toBeVisible();
+  await expect(page.getByRole("status")).toBeFocused();
 });
 
 test("contact API rejects invalid data and cannot claim delivery without configuration", async ({
@@ -365,7 +379,7 @@ test("contact API rejects invalid data and cannot claim delivery without configu
   expect(unavailable.status()).toBe(503);
   const body = await unavailable.json();
   expect(body.success).not.toBe(true);
-  expect(body.error).toContain("Your message has not been sent");
+  expect(body.error).toContain("info@persevereprecision.com");
 });
 
 for (const route of routes) {

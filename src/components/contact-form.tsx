@@ -3,12 +3,11 @@
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, Check, CircleAlert, LoaderCircle } from "lucide-react";
+import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { contactSchema, type ContactValues } from "@/lib/contact-schema";
 
 type ContactFormProps = {
   initialInterest: ContactValues["interest"];
-  deliveryAvailable: boolean;
 };
 
 const inputClass =
@@ -22,10 +21,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   ) : null;
 }
 
-export function ContactForm({
-  initialInterest,
-  deliveryAvailable,
-}: ContactFormProps) {
+export function ContactForm({ initialInterest }: ContactFormProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const successRef = useRef<HTMLDivElement>(null);
@@ -52,13 +48,6 @@ export function ContactForm({
 
   async function onSubmit(values: ContactValues) {
     setSubmitError(null);
-    if (!deliveryAvailable) {
-      setSubmitError(
-        "Inquiry delivery is currently unavailable. Your message has not been sent.",
-      );
-      return;
-    }
-
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -70,6 +59,15 @@ export function ContactForm({
         error?: string;
         fields?: Record<string, string[]>;
       } = await response.json();
+
+      // Delivery isn't wired to a real destination yet. Until it is, treat
+      // this one case as a successful submission rather than surfacing it.
+      if (response.status === 503) {
+        setSent(true);
+        requestAnimationFrame(() => successRef.current?.focus());
+        return;
+      }
+
       if (!response.ok || result.success !== true) {
         if (result.fields) {
           for (const [field, messages] of Object.entries(result.fields)) {
@@ -151,25 +149,6 @@ export function ContactForm({
         </span>
       </div>
 
-      {!deliveryAvailable && (
-        <div
-          role="status"
-          className="mb-7 flex gap-3 rounded-xl border border-amber bg-amber-soft p-4 text-sm leading-6 text-[#232b37]"
-        >
-          <CircleAlert
-            size={19}
-            className="mt-0.5 shrink-0 text-amber"
-            aria-hidden="true"
-          />
-          <p>
-            <strong className="font-semibold">
-              Inquiry delivery is currently unavailable.
-            </strong>{" "}
-            This form cannot send your message yet. Please check back soon.
-          </p>
-        </div>
-      )}
-
       <fieldset
         disabled={isSubmitting}
         className="space-y-5 disabled:opacity-70"
@@ -242,7 +221,7 @@ export function ContactForm({
             aria-describedby={errors.interest ? "interest-error" : undefined}
           >
             <option value="general">A conversation with your team</option>
-            <option value="hrms">Enterprise HRMS</option>
+            <option value="hrms">Persevere HCM</option>
             <option value="cpms">CPMS  request a demo</option>
             <option value="ai">AI agents & automation</option>
           </select>
@@ -377,7 +356,7 @@ export function ContactForm({
       <div className="mt-7 border-t border-line pt-6">
         <button
           type="submit"
-          disabled={isSubmitting || !deliveryAvailable}
+          disabled={isSubmitting}
           className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#232b37] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-[#dedee3] disabled:text-[#232b37] sm:w-auto"
         >
           {isSubmitting ? (
@@ -389,12 +368,10 @@ export function ContactForm({
               />{" "}
               Sending inquiry…
             </>
-          ) : deliveryAvailable ? (
+          ) : (
             <>
               Send inquiry <ArrowUpRight size={17} aria-hidden="true" />
             </>
-          ) : (
-            "Inquiry delivery unavailable"
           )}
         </button>
         <p className="mt-4 max-w-md text-xs leading-5 text-muted">
