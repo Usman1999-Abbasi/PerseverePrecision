@@ -9,7 +9,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { ButtonLink, Eyebrow, FinalCTA, SectionHeading } from "@/components/ui";
-import { WorkforcePreview } from "@/components/product-visuals";
+import { HcmPlatformOverview } from "@/components/product-visuals";
 
 export const metadata: Metadata = {
   title: "Persevere HCM  Human Capital Management",
@@ -91,10 +91,7 @@ export default function HrmsPage() {
               <span>PEOPLE. OPERATIONS. PERFORMANCE.</span>
               <span className="h-2 w-2 rounded-full bg-brand" />
             </div>
-            <WorkforcePreview />
-            <p className="mt-5 text-center text-[13px] text-body">
-              Conceptual preview of Persevere HCM · Illustrative sample data
-            </p>
+            <HcmPlatformOverview bare priority />
           </div>
         </div>
       </section>

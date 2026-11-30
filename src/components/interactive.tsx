@@ -315,9 +315,9 @@ export function ProductDemo() {
                   </h4>
                   <p>
                     {product === 1
-                      ? "Alex Morgan · Initial visit · Tuesday at 10:00 AM"
+                      ? "Sample Patient · Initial visit · Tuesday at 10:00 AM"
                       : product === 0
-                        ? "Alex Morgan · Employee record → Operations → Performance"
+                        ? "Sample Employee · Employee record → Operations → Performance"
                         : "Appointment inquiry → Coordination team"}
                   </p>
                   <span className="demo-note">
@@ -357,11 +357,21 @@ export function ProductDemo() {
                     <div
                       className={`avatar ${product === 2 ? "bg-coral-soft text-body" : "bg-blue-soft text-body"}`}
                     >
-                      {product === 2 ? <MessageIcon /> : "AM"}
+                      {product === 2 ? (
+                        <MessageIcon />
+                      ) : product === 1 ? (
+                        "SP"
+                      ) : (
+                        "SE"
+                      )}
                     </div>
                     <div>
                       <strong>
-                        {product === 2 ? "Appointment inquiry" : "Alex Morgan"}
+                        {product === 2
+                          ? "Appointment inquiry"
+                          : product === 1
+                            ? "Sample Patient"
+                            : "Sample Employee"}
                       </strong>
                       <small>
                         {product === 1
