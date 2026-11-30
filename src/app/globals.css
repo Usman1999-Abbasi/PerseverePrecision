@@ -581,6 +581,10 @@ button:disabled {
     0 20px 50px -20px #161d2640,
     0 2px 4px #161d260a;
 }
+.hero-dashboard .workforce-preview {
+  max-width: 460px;
+  margin-inline: auto;
+}
 .hero-workforce {
   position: absolute;
   right: 77px;
@@ -1353,6 +1357,31 @@ button:disabled {
 .green-node > svg {
   color: var(--color-body);
   margin-left: auto;
+}
+.hcm-overview-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  box-shadow: 0 20px 50px -24px #161d2635;
+}
+.hcm-overview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hcm-overview-card figcaption {
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--color-muted);
+  text-align: center;
+  border-top: 1px solid var(--color-line);
+}
+@media (max-width: 640px) {
+  .hcm-overview-card figcaption {
+    font-size: 12px;
+    padding: 12px 14px;
+  }
 }
 /* Narrative product presentations */
 .portfolio {

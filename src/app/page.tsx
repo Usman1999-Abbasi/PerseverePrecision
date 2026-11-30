@@ -26,7 +26,7 @@ import { HeroBackground } from "@/components/hero-background";
 import {
   HeroVisual,
   CpmsDashboard,
-  WorkforcePreview,
+  HcmPlatformOverview,
   AutomationPreview,
 } from "@/components/product-visuals";
 import {
@@ -93,24 +93,24 @@ export default function Home() {
           <Reveal className="product-row">
             <div className="product-description">
               <span className="product-number">
-                01 / WORKFORCE
+                01 / PEOPLE OPERATIONS
                 <span className="status-label">
                   <i />
                   Enterprise platform
                 </span>
               </span>
               <h3>
-                Good work starts
+                Connect employee records
                 <br />
-                with your people.
+                to the work that follows.
               </h3>
               <p>
-                Bring workplace operations, employee lifecycles, and performance
-                into a full-stack HR management platform  across web, API, and
-                mobile.
+                Persevere HCM brings employee records, onboarding, attendance,
+                leave, payroll workflows, talent, and workforce insight into
+                one connected people platform  across web, API, and mobile.
               </p>
               <Link href="/products/hrms" className="text-action">
-                Discover Enterprise HRMS
+                Explore Persevere HCM
                 <ArrowUpRight size={15} />
               </Link>
               <a
@@ -119,14 +119,12 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Explore HRMS
+                Open Persevere HCM
                 <ArrowUpRight size={15} />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
-            <div className="product-surface blue-surface">
-              <WorkforcePreview />
-            </div>
+            <HcmPlatformOverview />
           </Reveal>
           <Reveal className="product-row reverse">
             <div className="product-description">
@@ -277,8 +275,8 @@ export default function Home() {
                   More than one surface.
                 </h3>
                 <p>
-                  Enterprise HRMS brings web, backend API, and mobile
-                  applications to workforce management.
+                  Persevere HCM brings web, backend API, and mobile
+                  applications to human capital management.
                 </p>
               </div>
               <div className="mini-surfaces" aria-hidden="true">

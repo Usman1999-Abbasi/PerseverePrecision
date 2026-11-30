@@ -221,7 +221,7 @@ export function ContactForm({ initialInterest }: ContactFormProps) {
             aria-describedby={errors.interest ? "interest-error" : undefined}
           >
             <option value="general">A conversation with your team</option>
-            <option value="hrms">Enterprise HRMS</option>
+            <option value="hrms">Persevere HCM</option>
             <option value="cpms">CPMS  request a demo</option>
             <option value="ai">AI agents & automation</option>
           </select>

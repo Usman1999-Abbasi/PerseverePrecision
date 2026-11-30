@@ -146,7 +146,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h2 className="footer-label">OUR WORK</h2>
-            <Link href="/products/hrms">Enterprise HRMS</Link>
+            <Link href="/products/hrms">Persevere HCM</Link>
             <Link href="/products/cpms">
               CPMS <span className="text-xs text-muted">· Private preview</span>
             </Link>
@@ -164,10 +164,13 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Visit Enterprise HRMS
+              Visit Persevere HCM
               <ArrowUpRight size={14} />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
+            <p className="mt-2 text-xs text-muted">
+              Persevere HCM is a product by Persevere Precision.
+            </p>
           </div>
         </div>
         <div className="flex flex-col justify-between gap-3 border-t border-line py-6 text-xs text-muted sm:flex-row">

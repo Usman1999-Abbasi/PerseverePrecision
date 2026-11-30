@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Activity,
   ArrowDown,
@@ -226,16 +227,31 @@ export function CpmsDashboard({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
+export function HcmPlatformOverview() {
+  return (
+    <figure className="hcm-overview-card">
+      <Image
+        src="/images/persevere-hcm-platform-overview.png"
+        alt="Persevere HCM composite product overview: the HR Command Center dashboard, a mobile My Space view, and the platform's nine areas  Core HR, Time & Attendance, Payroll & Rewards, Performance & Growth, Projects & Work, Finance, Communication, Governance & Settings, and My Space."
+        width={1672}
+        height={941}
+        sizes="(max-width: 1150px) 100vw, 620px"
+        className="hcm-overview-image"
+      />
+      <figcaption>Persevere HCM product overview · Illustrative composite</figcaption>
+    </figure>
+  );
+}
 export function WorkforcePreview() {
   return (
     <div
       className="workforce-preview"
       role="img"
-      aria-label="Conceptual Enterprise HRMS employee lifecycle preview with synthetic team data"
+      aria-label="Conceptual Persevere HCM employee lifecycle preview with synthetic team data"
     >
       <div className="preview-topline">
         <span>
-          <span className="tiny-logo">p</span>Enterprise HRMS
+          <span className="tiny-logo">p</span>Persevere HCM
         </span>
         <span className="mini-status">WORKSPACE</span>
       </div>
@@ -341,26 +357,23 @@ export function HeroVisual() {
       <div className="visual-coordinate">01 / CONNECTED BY DESIGN</div>
       <div className="hero-workforce">
         <div className="floating-label">
-          <span className="small-icon bg-blue-soft text-brand">
-            <UsersRound size={15} />
+          <span className="small-icon bg-green-soft text-green">
+            <Activity size={15} />
           </span>
-          <span>WORKFORCE</span>
+          <span>PRACTICE OPS</span>
           <span className="live-dot" />
         </div>
         <div className="flex items-center justify-between gap-6">
           <div className="avatar-stack">
-            <span>JL</span>
-            <span>CR</span>
-            <span>AT</span>
-            <span>+3</span>
+            <span className="bg-green-soft">W</span>
           </div>
           <span className="team-connected">
-            <Check size={12} /> One connected team
+            <Check size={12} /> Referral to claim, connected
           </span>
         </div>
       </div>
       <div className="hero-dashboard">
-        <CpmsDashboard compact />
+        <WorkforcePreview />
       </div>
       <div className="hero-automation">
         <div className="floating-label">

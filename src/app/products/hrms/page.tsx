@@ -12,14 +12,14 @@ import { ButtonLink, Eyebrow, FinalCTA, SectionHeading } from "@/components/ui";
 import { WorkforcePreview } from "@/components/product-visuals";
 
 export const metadata: Metadata = {
-  title: "Enterprise HRMS  Workforce management",
+  title: "Persevere HCM  Human Capital Management",
   description:
-    "Explore Persevere Precision’s Enterprise HRMS: a web application, backend API, and mobile application for workplace operations, employee lifecycles, and performance.",
+    "Persevere HCM brings employee records, onboarding, attendance, leave, payroll workflows, talent, and workforce insight into one connected people platform. A product by Persevere Precision.",
   alternates: { canonical: "https://persevereprecision.com/products/hrms" },
   openGraph: {
-    title: "Enterprise HRMS  Workforce management | Persevere Precision",
+    title: "Persevere HCM  Human Capital Management | Persevere Precision",
     description:
-      "Explore Persevere Precision’s Enterprise HRMS: a web application, backend API, and mobile application for workplace operations, employee lifecycles, and performance.",
+      "Persevere HCM brings employee records, onboarding, attendance, leave, payroll workflows, talent, and workforce insight into one connected people platform.",
     url: "https://persevereprecision.com/products/hrms",
   },
 };
@@ -55,24 +55,25 @@ export default function HrmsPage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
             <Eyebrow>
-              Enterprise HRMS{" "}
+              Persevere HCM{" "}
               <span aria-hidden className="mx-2 text-muted">
                 /
               </span>{" "}
-              Workforce management
+              Human Capital Management
             </Eyebrow>
             <h1 className="page-title mt-7">
-              Good work starts
+              Manage your people
               <br />
-              with your people.
+              from one connected platform.
             </h1>
             <p className="lead mt-7 max-w-xl">
-              A dedicated platform for workplace operations, employee
-              lifecycles, and performance. Built across web, API, and mobile.
+              Persevere HCM brings employee records, onboarding, attendance,
+              leave, payroll workflows, talent, and workforce insight into one
+              organized workspace. Built across web, API, and mobile.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="https://perseverehcm.com/" external>
-                Explore HRMS
+                Explore Persevere HCM
               </ButtonLink>
               <ButtonLink href="/contact?interest=hrms" variant="secondary">
                 Talk to our team
@@ -82,7 +83,7 @@ export default function HrmsPage() {
               href="#workforce"
               className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
             >
-              Meet your workforce platform <ArrowDown size={15} />
+              See how the platform connects <ArrowDown size={15} />
             </a>
           </div>
           <div className="rounded-[28px] border border-line bg-blue-soft p-5 sm:p-8 lg:-mr-4">
@@ -92,7 +93,7 @@ export default function HrmsPage() {
             </div>
             <WorkforcePreview />
             <p className="mt-5 text-center text-[13px] text-body">
-              Illustrative product view · sample data
+              Conceptual preview of Persevere HCM · Illustrative sample data
             </p>
           </div>
         </div>
@@ -144,9 +145,9 @@ export default function HrmsPage() {
               for the work.
             </h2>
             <p className="mt-6 max-w-md text-base leading-8 text-muted">
-              Enterprise HRMS is a full-stack product: a web application, a
+              Persevere HCM is a full-stack product: a web application, a
               backend API, and a mobile application. Each forms part of the
-              workforce management platform.
+              human capital management platform.
             </p>
             <ButtonLink
               href="https://perseverehcm.com/"
@@ -154,7 +155,7 @@ export default function HrmsPage() {
               variant="secondary"
               className="mt-8"
             >
-              Visit the HRMS website
+              Visit Persevere HCM
             </ButtonLink>
           </div>
           <div className="divide-y divide-line rounded-2xl border border-line bg-white px-7 sm:px-9">
@@ -172,7 +173,7 @@ export default function HrmsPage() {
               {
                 icon: Smartphone,
                 title: "Mobile application",
-                text: "A mobile surface within the Enterprise HRMS product, alongside its web application and backend.",
+                text: "A mobile surface within the Persevere HCM product, alongside its web application and backend.",
               },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex gap-5 py-8">
@@ -209,7 +210,7 @@ export default function HrmsPage() {
       <FinalCTA
         eyebrow="Let’s talk workforce"
         title="Start with your people. Build from there."
-        description="Explore Enterprise HRMS, or tell us about your organization and the work you want to connect."
+        description="Explore Persevere HCM, or tell us about your organization and the work you want to connect."
       />
     </>
   );

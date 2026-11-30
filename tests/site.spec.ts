@@ -71,7 +71,7 @@ test("HRMS destination and CPMS availability remain accurate", async ({
   page,
 }) => {
   await page.goto("/products/hrms");
-  const destination = page.getByRole("link", { name: /^Explore HRMS/ });
+  const destination = page.getByRole("link", { name: /^Explore Persevere HCM/ });
   await expect(destination.first()).toHaveAttribute(
     "href",
     "https://perseverehcm.com/",
@@ -100,14 +100,14 @@ test("desktop product navigation works with the keyboard and restores focus", as
   await page.keyboard.press("Enter");
   await expect(page.getByRole("menu")).toBeVisible();
   await expect(
-    page.getByRole("menuitem", { name: /Enterprise HRMS/ }),
+    page.getByRole("menuitem", { name: /Persevere HCM/ }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("menu")).toHaveCount(0);
   await expect(products).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
-    page.getByRole("menuitem", { name: /Enterprise HRMS/ }),
+    page.getByRole("menuitem", { name: /Persevere HCM/ }),
   ).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("menuitem", { name: /CPMS/ })).toBeFocused();
@@ -149,7 +149,7 @@ test("sample product preview supports keyboard tabs, tour controls, and the comp
   await cpms.focus();
   await page.keyboard.press("ArrowLeft");
   await expect(
-    page.getByRole("tab", { name: "Enterprise HRMS", exact: true }),
+    page.getByRole("tab", { name: "Persevere HCM", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("End");
   await expect(

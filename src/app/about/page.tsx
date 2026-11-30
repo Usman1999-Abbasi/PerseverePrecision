@@ -19,11 +19,11 @@ const areas = [
   {
     number: "01",
     title: "The work of managing people.",
-    name: "Enterprise HRMS",
-    text: "A full-stack workforce platform focused on workplace operations, employee lifecycles, and performance.",
+    name: "Persevere HCM",
+    text: "A full-stack human capital management platform bringing employee records, onboarding, attendance, leave, payroll workflows, talent, and workforce insight together.",
     href: "/products/hrms",
     color: "bg-blue-soft",
-    label: "Workforce management",
+    label: "Human Capital Management",
   },
   {
     number: "02",

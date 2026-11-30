@@ -36,7 +36,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   );
 }
 const links = [
-  ["Enterprise HRMS", "/products/hrms"],
+  ["Persevere HCM", "/products/hrms"],
   ["CPMS", "/products/cpms"],
   ["AI Solutions", "/solutions/ai-agents"],
   ["About", "/about"],
@@ -72,8 +72,8 @@ export function SiteHeader() {
                       <UsersRound size={20} />
                     </span>
                     <span>
-                      <strong>Enterprise HRMS</strong>
-                      <small>Bring workplace operations together</small>
+                      <strong>Persevere HCM</strong>
+                      <small>Human Capital Management</small>
                     </span>
                     <ArrowUpRight size={16} />
                   </Link>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Let’s talk about your workflow | Persevere Precision",
     description:
-      "Explore Enterprise HRMS, request a CPMS demo, or discuss an AI workflow. Start with the work your team needs to improve.",
+      "Explore Persevere HCM, request a CPMS demo, or discuss an AI workflow. Start with the work your team needs to improve.",
     url: "https://persevereprecision.com/contact",
     type: "website",
     siteName: "Persevere Precision",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Let’s talk about your workflow | Persevere Precision",
     description:
-      "Explore Enterprise HRMS, request a CPMS demo, or discuss an AI workflow.",
+      "Explore Persevere HCM, request a CPMS demo, or discuss an AI workflow.",
     images: ["/opengraph-image"],
   },
 };
@@ -33,7 +33,7 @@ const conversations = [
   {
     icon: UsersRound,
     title: "Workforce operations",
-    detail: "Explore Enterprise HRMS for your organization.",
+    detail: "Explore Persevere HCM for your organization.",
     href: "/products/hrms",
     color: "text-brand bg-blue-soft",
   },

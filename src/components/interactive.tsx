@@ -166,7 +166,7 @@ export function WorkflowComparison() {
 const demos = [
   {
     id: "hrms",
-    label: "Enterprise HRMS",
+    label: "Persevere HCM",
     icon: UsersRound,
     desc: "Follow an employee lifecycle.",
     steps: [
