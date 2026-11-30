@@ -290,64 +290,8 @@ export function HeroVisual() {
   return (
     <div className="hero-visual">
       <div className="hero-visual-grid" />
-      <div className="visual-coordinate">01 / CONNECTED BY DESIGN</div>
-      <div className="hero-workforce">
-        <div className="floating-label">
-          <span className="small-icon bg-green-soft text-green">
-            <Activity size={15} />
-          </span>
-          <span>PRACTICE OPS</span>
-          <span className="live-dot" />
-        </div>
-        <div className="flex items-center justify-between gap-6">
-          <div className="avatar-stack">
-            <span className="bg-green-soft">
-              <Activity size={12} />
-            </span>
-          </div>
-          <span className="team-connected">
-            <Check size={12} /> Practice workflows, connected
-          </span>
-        </div>
-      </div>
       <div className="hero-dashboard">
         <HcmPlatformOverview bare priority />
-      </div>
-      <div className="hero-automation">
-        <div className="floating-label">
-          <span className="small-icon bg-coral-soft text-coral">
-            <Sparkles size={15} />
-          </span>
-          <span>AUTOMATION</span>
-        </div>
-        <div className="automation-mini">
-          <span>
-            <MessageSquare size={15} />
-            Inquiry
-          </span>
-          <span className="mini-line" />
-          <span className="ai-mini">
-            <Sparkles size={14} />
-          </span>
-          <span className="mini-line" />
-          <span>
-            <UsersRound size={15} />
-            Right person
-          </span>
-        </div>
-        <div className="auto-note">
-          <span className="live-dot" />
-          Human handoff, built into the workflow.
-        </div>
-      </div>
-      <div className="hero-visual-caption">
-        <span className="crosshair">+</span>
-        <p>
-          Three areas of focus.
-          <br />
-          <strong>One considered approach.</strong>
-        </p>
-        <span className="crosshair">+</span>
       </div>
     </div>
   );

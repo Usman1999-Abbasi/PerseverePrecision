@@ -505,6 +505,7 @@ button:disabled {
   position: relative;
   z-index: 2;
   padding-bottom: 60px;
+  min-width: 0;
 }
 .hero-copy .eyebrow {
   color: var(--color-body);
@@ -549,9 +550,10 @@ button:disabled {
 
 .hero-visual {
   position: relative;
-  height: 540px;
-  margin-right: -80px;
+  display: flex;
+  align-items: center;
   min-width: 0;
+  margin-right: -80px;
 }
 .hero-visual-grid {
   position: absolute;
@@ -562,20 +564,9 @@ button:disabled {
   background-size: 25px 25px;
   mask-image: radial-gradient(ellipse, black 20%, transparent 72%);
 }
-.visual-coordinate {
-  position: absolute;
-  top: -5px;
-  left: 85px;
-  font-size: 7px;
-  letter-spacing: 1.6px;
-  color: var(--color-body);
-}
 .hero-dashboard {
-  position: absolute;
-  left: 9px;
-  top: 116px;
-  width: 650px;
-  transform: rotate(-2deg);
+  width: 100%;
+  max-width: 650px;
   border-radius: 10px;
   box-shadow:
     0 20px 50px -20px #161d2640,
@@ -585,39 +576,6 @@ button:disabled {
   max-width: 560px;
   margin-inline: auto;
 }
-.hero-workforce {
-  position: absolute;
-  right: 77px;
-  top: 21px;
-  z-index: 3;
-  width: 294px;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
-  background: #fff;
-  padding: 14px 18px;
-  box-shadow: 0 5px 18px #161d2610;
-  transform: rotate(2deg);
-}
-.floating-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 13px;
-}
-.floating-label .live-dot {
-  margin-left: auto;
-}
-.small-icon {
-  width: 29px;
-  height: 29px;
-  border-radius: 7px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
 .live-dot {
   width: 5px;
   height: 5px;
@@ -625,104 +583,6 @@ button:disabled {
   background: var(--color-green);
   display: inline-block;
   flex-shrink: 0;
-}
-.avatar-stack {
-  display: flex;
-  padding-left: 0;
-}
-.avatar-stack > span {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  background: var(--color-green-soft);
-  border: 2px solid white;
-  border-radius: 50%;
-  font-size: 7px;
-  font-weight: 650;
-  margin-left: -7px;
-}
-.avatar-stack > span:first-child {
-  margin-left: 0;
-  background: var(--color-blue-soft);
-  color: var(--color-body);
-}
-.avatar-stack > span:nth-child(2) {
-  background: var(--color-amber-soft);
-  color: var(--color-body);
-}
-.team-connected {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  font-size: 7px;
-  color: var(--color-green);
-}
-.hero-automation {
-  position: absolute;
-  z-index: 3;
-  width: 292px;
-  right: 10px;
-  bottom: 10px;
-  padding: 14px 18px 11px;
-  background: white;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
-  box-shadow: 0 8px 20px #161d260f;
-  transform: rotate(2deg);
-}
-.automation-mini {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 7px;
-}
-.automation-mini > span:not(.mini-line) {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 7px;
-}
-.automation-mini .ai-mini {
-  padding: 7px;
-  background: var(--color-blue-soft);
-  border-radius: 5px;
-  color: var(--color-brand);
-}
-.mini-line {
-  flex: 1;
-  height: 1px;
-  background: var(--color-line);
-}
-.auto-note {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding-top: 11px;
-  margin-top: 12px;
-  border-top: 1px solid var(--color-object);
-  font-size: 6.5px;
-  color: var(--color-muted);
-}
-.hero-visual-caption {
-  position: absolute;
-  bottom: -19px;
-  left: 37px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 8px;
-  color: var(--color-body);
-  line-height: 1.8;
-}
-.hero-visual-caption strong {
-  font-weight: 500;
-  color: var(--color-body);
-}
-.crosshair {
-  font-size: 19px;
-  font-weight: 300;
-  color: var(--color-body);
 }
 .hero-foundation {
   border-top: 1px solid var(--color-line);
@@ -2253,9 +2113,7 @@ details[open] {
     font-size: 58px;
   }
   .hero-visual {
-    transform: scale(0.88);
-    transform-origin: left center;
-    margin-right: -135px;
+    margin-right: -40px;
   }
   .hero-description {
     max-width: 345px;
@@ -2306,7 +2164,7 @@ details[open] {
 }
 @media (max-width: 900px) {
   .hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
   }
   .hero-copy {
@@ -2321,11 +2179,7 @@ details[open] {
     max-width: 470px;
   }
   .hero-visual {
-    width: 650px;
     margin: 18px auto -15px;
-    transform: scale(0.95);
-    transform-origin: center;
-    height: 555px;
   }
   .hero-copy .eyebrow {
     margin-bottom: 23px;
@@ -2534,21 +2388,7 @@ details[open] {
   }
 
   .hero-visual {
-    width: 650px;
-    height: 540px;
-    margin: 8px 0 -210px;
-    transform: scale(0.56);
-    transform-origin: left top;
-  }
-  .hero-workforce {
-    right: 58px;
-  }
-  .hero-dashboard {
-    left: 2px;
-  }
-  .hero-automation {
-    right: 8px;
-    bottom: 13px;
+    margin: 8px auto -15px;
   }
   .hero-foundation {
     flex-direction: column;
@@ -2932,8 +2772,7 @@ details[open] {
 }
 @media (max-width: 370px) {
   .hero-visual {
-    transform: scale(0.49);
-    margin-bottom: -245px;
+    margin-bottom: -10px;
   }
   .hero-headline {
     font-size: 42px;
@@ -3368,11 +3207,6 @@ details[open] {
   .comparison-switch button {
     font-size: 10px;
   }
-}
-/* Keep the visual annotation clear of the dashboard itself. */
-.hero-visual-caption {
-  top: 44px;
-  bottom: auto;
 }
 @media (max-width: 370px) {
   .page-title {
