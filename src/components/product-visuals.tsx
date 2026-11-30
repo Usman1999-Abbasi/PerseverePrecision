@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeroMotif } from "./hero-motif";
 import {
   Activity,
   ArrowDown,
@@ -289,10 +290,7 @@ export function AutomationPreview() {
 export function HeroVisual() {
   return (
     <div className="hero-visual">
-      <div className="hero-visual-grid" />
-      <div className="hero-dashboard">
-        <HcmPlatformOverview bare priority />
-      </div>
+      <HeroMotif />
     </div>
   );
 }
